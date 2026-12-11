@@ -1,0 +1,255 @@
+
+/* =================================
+   GLOBAL APPLICATION THEME
+================================= */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 !important;
+    background: #f4f7fb;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* =================================
+   NAVBAR - ALWAYS AT THE TOP
+================================= */
+
+header {
+    position: static !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    position: static !important;
+    top: auto;
+    width: 100%;
+    min-height: 68px;
+    margin: 0 !important;
+    padding: 12px 25px;
+    background: #0d6efd !important;
+    border: none !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Brand name */
+.navbar-brand {
+    color: #fff !important;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand:hover {
+    color: #e0ecff !important;
+}
+
+/* Navigation links */
+.navbar-nav .nav-link {
+    color: #fff !important;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 10px 16px !important;
+    transition: 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #dbeafe !important;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+}
+
+/* Mobile navbar button */
+.navbar-toggler {
+    border: 1px solid rgba(255,255,255,0.6) !important;
+    padding: 6px 10px;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+.container {
+    max-width: 1200px;
+}
+
+main {
+    min-height: 70vh;
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+/* =================================
+   COMMON BUTTONS
+================================= */
+
+.btn-primary {
+    background: #0d6efd;
+    border-color: #0d6efd;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #0b5ed7;
+    border-color: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-secondary {
+    border-radius: 8px;
+}
+
+/* =================================
+   COMMON FORM INPUTS
+================================= */
+
+.form-control {
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13,110,253,0.15);
+}
+
+/* =================================
+   TABLE DESIGN
+================================= */
+
+.table {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.table thead th {
+    padding: 15px;
+}
+
+.table tbody td {
+    padding: 13px;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background: #f1f6ff;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    position: static !important;
+    width: 100%;
+    margin-top: auto;
+    padding: 18px 0;
+    background: #fff;
+    border-top: 1px solid #e1e7ef;
+    color: #666;
+    text-align: center;
+    line-height: normal;
+}
+
+.footer a {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 10px 15px;
+    }
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+    main {
+        padding-top: 20px;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 10px !important;
+    }
+}
+
+/* =================================
+   FOOTER DESIGN
+================================= */
+
+.footer {
+    position: static !important;
+    width: 100%;
+    margin-top: 30px;
+    padding: 20px 0;
+    background: #ffffff;
+    border-top: 2px solid #0d6efd !important;
+    color: #555;
+    text-align: center;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.04);
+    line-height: normal;
+}
+
+    /* Footer text */
+    .footer .container {
+        color: #555;
+        font-size: 14px;
+    }
+
+    /* Footer links */
+    .footer a {
+        display: inline-block;
+        color: #0d6efd !important;
+        text-decoration: none !important;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        /* Footer hover */
+        .footer a:hover {
+            color: #0b5ed7 !important;
+            text-decoration: underline !important;
+            transform: translateY(-2px);
+        }
+
+/* Footer responsive */
+@media (max-width: 576px) {
+    .footer {
+        padding: 15px 10px;
+        font-size: 13px;
+    }
+}

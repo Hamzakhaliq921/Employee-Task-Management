@@ -1,0 +1,198 @@
+﻿
+/* Todo Index Page */
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 25px;
+    background: #f4f7fb;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+
+/* Main heading */
+h1 {
+    text-align: center;
+    color: #0d6efd;
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* Main content width */
+body > p,
+body > table,
+body > form {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Create New link */
+body > p {
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+    body > p a {
+        display: inline-block;
+        padding: 11px 22px;
+        background: #0d6efd;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+        body > p a:hover {
+            background: #0b5ed7;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.2);
+        }
+
+/* Table container */
+.table {
+    width: 100%;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+}
+
+    /* Table heading */
+    .table thead {
+        background: #0d6efd;
+        color: #fff;
+    }
+
+        .table thead th {
+            padding: 16px 12px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            white-space: nowrap;
+        }
+
+    /* Table rows */
+    .table tbody td {
+        padding: 15px 12px;
+        vertical-align: middle;
+        border-bottom: 1px solid #e9edf3;
+        font-size: 14px;
+    }
+
+    /* Row hover effect */
+    .table tbody tr:hover {
+        background: #f1f6ff;
+    }
+
+    /* Last row */
+    .table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* Action links */
+    .table tbody td a {
+        text-decoration: none;
+        font-weight: 600;
+        margin: 0 4px;
+        transition: 0.2s ease;
+    }
+
+        .table tbody td a:nth-of-type(1) {
+            color: #0d6efd;
+        }
+
+        .table tbody td a:nth-of-type(2) {
+            color: #198754;
+        }
+
+        .table tbody td a:nth-of-type(3) {
+            color: #dc3545;
+        }
+
+        .table tbody td a:hover {
+            text-decoration: underline;
+        }
+
+/* Logout button */
+.btn-outline-secondary {
+    display: block;
+    margin: 25px auto;
+    padding: 9px 25px;
+    border: 1px solid #0d6efd;
+    color: #0d6efd;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+    .btn-outline-secondary:hover {
+        background: #0d6efd;
+        color: #fff;
+    }
+
+/* Responsive table */
+@media (max-width: 768px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    .table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+/* Create New Button */
+main p {
+    max-width: 1200px;
+    margin: 0 auto 20px auto;
+    text-align: right;
+}
+
+    main p a {
+        display: inline-block;
+        padding: 12px 25px;
+        background-color: #0d6efd;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        border: 2px solid #0d6efd;
+        transition: all 0.3s ease;
+    }
+
+        main p a:hover {
+            background-color: #084298;
+            border-color: #084298;
+            color: #ffffff !important;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+        }
+
+.badge-issue {
+    background: #e0952b;
+    color: #fff;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: .75rem;
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.badge-comments {
+    background: #e6ebf5;
+    color: #1f2a44;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: .75rem;
+}

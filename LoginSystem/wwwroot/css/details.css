@@ -1,0 +1,121 @@
+﻿
+/* Todo Details Page */
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 15px;
+    background: #f4f7fb;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* Main heading */
+h1 {
+    text-align: center;
+    color: #0d6efd;
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* Details card */
+body > div:first-of-type {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Card heading */
+h4 {
+    color: #0d6efd;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Horizontal line */
+hr {
+    border-color: #dce3ec;
+    margin-bottom: 25px;
+}
+
+/* Details layout */
+dl.row {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    row-gap: 18px;
+    margin-bottom: 10px;
+}
+
+/* Field labels */
+dt {
+    color: #444;
+    font-weight: 600;
+}
+
+/* Field values */
+dd {
+    color: #666;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Action links container */
+body > div:last-of-type {
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+    /* Edit link */
+    body > div:last-of-type a:first-child {
+        display: inline-block;
+        padding: 10px 25px;
+        background: #0d6efd;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+        body > div:last-of-type a:first-child:hover {
+            background: #0b5ed7;
+            transform: translateY(-2px);
+        }
+
+    /* Back to List link */
+    body > div:last-of-type a:last-child {
+        display: inline-block;
+        padding: 10px 25px;
+        background: #fff;
+        color: #0d6efd;
+        text-decoration: none;
+        border: 1px solid #0d6efd;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+        body > div:last-of-type a:last-child:hover {
+            background: #0d6efd;
+            color: #fff;
+        }
+
+/* Responsive design */
+@media (max-width: 576px) {
+    body > div:first-of-type {
+        padding: 20px;
+    }
+
+    dl.row {
+        grid-template-columns: 40% 60%;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
