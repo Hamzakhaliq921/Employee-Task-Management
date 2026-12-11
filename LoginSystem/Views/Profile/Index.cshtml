@@ -1,0 +1,94 @@
+﻿@model LoginSystem.Models.UserProfile
+@{
+    ViewData["Title"] = "My Profile";
+    var uname = Context.Session.GetString("uname") ?? "";
+    var initial = uname.Length > 0 ? uname.Substring(0, 1).ToUpper() : "?";
+    var hasImage = !string.IsNullOrEmpty(Model.ProfileImagePath);
+}
+
+<link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+
+<div class="profile-container">
+    <form asp-action="Index" method="post" enctype="multipart/form-data">
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+        }
+
+        <div class="text-center mb-4">
+            <label for="photo" class="avatar-big" title="Change photo">
+                <span id="initial" style="@(hasImage ? "display:none" : "")">@initial</span>
+                <img id="preview" alt="Profile photo"
+                     src="@(hasImage? Model.ProfileImagePath: "")"
+                     style="@(hasImage ? "" : "display:none")" />
+            </label>
+            <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp" hidden />
+            <div class="text-muted small mt-2">Click the circle to choose a photo (max 2 MB)</div>
+            <span class="text-danger small">@Html.ValidationMessage("photo")</span>
+            <h2 class="mt-2">@uname</h2>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="FullName" class="form-label"></label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DateOfBirth" class="form-label"></label>
+                <input asp-for="DateOfBirth" type="date" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Education" class="form-label"></label>
+                <input asp-for="Education" class="form-control" placeholder="e.g. BS Computer Science" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Institution" class="form-label"></label>
+                <input asp-for="Institution" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="City" class="form-label"></label>
+                <input asp-for="City" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Country" class="form-label"></label>
+                <input asp-for="Country" class="form-control" />
+            </div>
+            <div class="col-12">
+                <label asp-for="Bio" class="form-label"></label>
+                <textarea asp-for="Bio" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Bio" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">Save profile</button>
+            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary">Back</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('photo').addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+            const img = document.getElementById('preview');
+            img.src = URL.createObjectURL(file);
+            img.style.display = 'block';
+            const initial = document.getElementById('initial');
+            if (initial) initial.style.display = 'none';
+        });
+    </script>
+}
