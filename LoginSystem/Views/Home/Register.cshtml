@@ -1,0 +1,51 @@
+﻿@model LoginSystem.Models.User
+
+@{
+    ViewData["Title"] = "Register";
+    ViewData["HideHeader"] = true;
+    ViewData["HideFooter"] = true;
+}
+
+<link rel="stylesheet" href="~/css/register.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/password-rules.css" asp-append-version="true" />
+
+<div class="auth-page">
+    <div class="auth-card">
+        <h2 class="auth-title">Register</h2>
+
+        <form asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="auth-error"></div>
+
+            <div class="auth-group">
+                <label asp-for="Username"></label>
+                <input asp-for="Username" class="auth-input" />
+                <span asp-validation-for="Username" class="auth-error"></span>
+            </div>
+
+            <div class="auth-group">
+                <label asp-for="Password"></label>
+                <div class="pw-wrap">
+                    <input asp-for="Password" type="password" class="auth-input"
+                           autocomplete="new-password" data-pw-enforce="true" />
+                    <partial name="_PasswordRules" />
+                </div>
+                <span asp-validation-for="Password" class="auth-error"></span>
+            </div>
+
+            <div class="auth-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" class="auth-input" />
+                <span class="auth-error">@Html.ValidationMessage("ConfirmPassword")</span>
+            </div>
+
+            <button type="submit" class="auth-btn">Register</button>
+
+            <div class="auth-footer">
+                <a asp-action="Login">Already have an account? Login</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="~/js/password-rules.js" asp-append-version="true"></script>

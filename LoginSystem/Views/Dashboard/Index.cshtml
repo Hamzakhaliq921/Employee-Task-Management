@@ -1,0 +1,151 @@
+﻿@model IEnumerable<LoginSystem.Models.TodoItem>
+@using LoginSystem.Models
+
+
+@{
+    ViewData["Title"] = "Index";
+    var isAdmin = ViewBag.IsAdmin as bool? == true;
+    var me = Context.Session.GetString("uname") ?? "";
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+<link rel="stylesheet" href="~/css/index.css" />
+<h1>TASK LIST</h1>
+
+<p>
+    @if (isAdmin)
+    {
+        <a asp-action="Create" class="btn btn-primary">+ Add Task</a>
+    }
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Notes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsDone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OwnerUsername)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AssignedTo)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+
+                    @{
+                        var summaries = ViewBag.CommentInfo as Dictionary<int, TaskCommentSummary>;
+                        TaskCommentSummary? cs = null;
+                        summaries?.TryGetValue(item.Id, out cs);
+                    }
+
+                    @if (cs != null)
+                    {
+                        if (cs.OpenIssue && !item.IsDone)
+                        {
+                            <span class="badge-issue"
+                                  title="Employee reported a problem and is waiting for the admin">
+                                ⚠ Open issue
+                            </span>
+                        }
+
+                        @if (cs.Unseen > 0)
+                        {
+                            <span class="badge-comments" title="New messages">💬 @cs.Unseen</span>
+                        }
+                    }
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Notes)
+            </td>
+            <td>
+                    @if (item.IsDone)
+                    {
+                        <span class="badge bg-success">Done</span>
+                    }
+                    else
+                    {
+
+                        <span class="badge bg-secondary">Pending</span>
+                    }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OwnerUsername)
+            </td>
+                <td>
+                    @if (string.IsNullOrEmpty(item.AssignedTo))
+                    {
+                        <span class="text-muted">Unassigned</span>
+                    }
+                    else
+                    {
+                        @item.AssignedTo
+                    }
+                </td>
+                <td>
+                    @{
+                        var isMine = !string.IsNullOrEmpty(item.AssignedTo) &&
+                        string.Equals(item.AssignedTo, me, StringComparison.OrdinalIgnoreCase);
+                    }
+
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+
+                    @if (!item.IsDone)
+                    {
+                        if (isMine)
+                        {
+                            <form asp-action="SetDone" asp-route-id="@item.Id" method="post" class="d-inline">
+                                <input type="hidden" name="done" value="true" />
+                                <button type="submit" class="btn btn-sm btn-success">Mark done</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <small class="text-muted">
+                                @(string.IsNullOrEmpty(item.AssignedTo) ? "Not assigned" : "Waiting for " + item.AssignedTo)
+                            </small>
+                        }
+                    }
+                    else if (isAdmin)
+                    {
+                        <a asp-controller="Dashboard"
+                           asp-action="Details"
+                           asp-route-id="@item.Id"
+                           asp-fragment="reopen-form">
+                            Reopen…
+                        </a>
+                    }
+
+                    @if (isAdmin && !item.IsDone)
+                    {
+                        <span> | </span>
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <span> | </span>
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    }
+                </td>
+        </tr>
+}
+    </tbody>
+</table>
