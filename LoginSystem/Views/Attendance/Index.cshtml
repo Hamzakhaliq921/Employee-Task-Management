@@ -1,0 +1,38 @@
+﻿@using LoginSystem.Services
+@model LoginSystem.Models.AttendancePageViewModel
+@{
+    ViewData["Title"] = "My attendance";
+}
+<link rel="stylesheet" href="~/css/attendance.css" asp-append-version="true" />
+
+<div class="att-page">
+    <h2>My attendance</h2>
+    @if (TempData["SuccessMessage"] is string ok)
+    {
+        <div class="att-ok">@ok</div>
+    }
+    @if (TempData["ErrorMessage"] is string err)
+    {
+        <div class="att-error">@err</div>
+    }
+
+    <div class="att-status">
+        @if (Model.OpenRecord == null)
+        {
+            <span>You are not checked in.</span>
+            <form asp-action="CheckIn" method="post"><button type="submit" class="att-btn">Check in</button></form>
+        }
+        else
+        {
+            <span>Checked in since @AttendanceTime.ToLocal(Model.OpenRecord.CheckInUtc).ToString("dd MMM, hh:mm tt")</span>
+            <form asp-action="CheckOut" method="post"><button type="submit" class="att-btn att-out">Check out</button></form>
+        }
+    </div>
+
+    <form asp-action="Index" method="get" class="att-filter">
+        <label>Month <input type="month" name="month" value="@Model.Month" /></label>
+        <button type="submit" class="att-btn">Show</button>
+    </form>
+
+    <partial name="_AttendanceTable" model="Model.Records" />
+</div>

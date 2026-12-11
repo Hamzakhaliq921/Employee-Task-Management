@@ -147,34 +147,28 @@
                          id="mainNavbar">
 
                         <ul class="navbar-nav me-auto">
-
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="Dashboard"
-                                   asp-action="Index">
-                                    Dashboard
-                                </a>
+                                <a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
                             </li>
 
                             @if (Context.Session.GetString("role") == "Admin")
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link"
-                                       asp-controller="Dashboard"
-                                       asp-action="Create">
-                                        Add Todo
-                                    </a>
+                                    <a class="nav-link" asp-controller="Dashboard" asp-action="Create">Add Todo</a>
                                 </li>
                                 <li class="nav-item">
-                                    @* new added: Reports tab, visible to admin only *@
-                                    <a class="nav-link"
-                                       asp-controller="Reports"
-                                       asp-action="Index">
-                                        Reports
-                                    </a>
+                                    <a class="nav-link" asp-controller="Reports" asp-action="Index">Reports</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Attendance" asp-action="All">Attendance</a>
                                 </li>
                             }
-
+                            else if (Context.Session.GetString("role") == "Employee")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Attendance" asp-action="Index">My attendance</a>
+                                </li>
+                            }
                         </ul>
 
                         @if (Context.Session.GetString("uname") != null)

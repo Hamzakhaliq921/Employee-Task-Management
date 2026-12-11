@@ -21,6 +21,7 @@ public partial class AppDbContext : DbContext
     public DbSet<TaskComment> TaskComments { get; set; }
     public DbSet<TaskCommentRead> TaskCommentReads { get; set; }
 
+    public DbSet<Attendance> Attendances { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

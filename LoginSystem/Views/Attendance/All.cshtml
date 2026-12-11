@@ -1,0 +1,26 @@
+﻿@model LoginSystem.Models.AttendancePageViewModel
+@{
+    ViewData["Title"] = "All attendance";
+}
+<link rel="stylesheet" href="~/css/attendance.css" asp-append-version="true" />
+
+<div class="att-page">
+    <h2>All attendance</h2>
+
+    <form asp-action="All" method="get" class="att-filter">
+        <label>Month <input type="month" name="month" value="@Model.Month" /></label>
+        <label>
+            Employee
+            <select name="userId">
+                <option value="">All employees</option>
+                @foreach (var e in Model.Employees)
+                {
+                    <option value="@e.Value" selected="@(e.Value == Model.UserId?.ToString())">@e.Text</option>
+                }
+            </select>
+        </label>
+        <button type="submit" class="att-btn">Show</button>
+    </form>
+
+    <partial name="_AttendanceTable" model="Model.Records" />
+</div>
