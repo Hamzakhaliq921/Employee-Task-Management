@@ -120,6 +120,7 @@ public class CommentsController : Controller
         TempData["CommentDraftAction"] = form;
         return RedirectToAction("Details", "Dashboard", new { id = taskId }, fragment);
     }
+    git add.
 
     /// <summary>Validates and saves the screenshot, then the comment (and the reopen) in ONE SaveChanges.
     /// If saving fails the uploaded file is deleted. Returns an error message or null.</summary>

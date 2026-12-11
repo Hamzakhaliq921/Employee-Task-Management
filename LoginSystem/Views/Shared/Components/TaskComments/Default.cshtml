@@ -1,0 +1,86 @@
+﻿@using LoginSystem.Models
+@model LoginSystem.Models.TaskCommentsViewModel
+
+<link rel="stylesheet" href="~/css/comments.css" />
+
+<section id="comments" class="tc">
+    <h3 class="tc-title">Discussion <span class="tc-count">@Model.Comments.Count</span></h3>
+
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+        <div class="tc-alert tc-alert-error">@Model.Error</div>
+    }
+    @if (!string.IsNullOrEmpty(Model.Success))
+    {
+        <div class="tc-alert tc-alert-ok">@Model.Success</div>
+    }
+
+    @if (Model.Comments.Count == 0)
+    {
+        <p class="tc-empty">No comments yet.</p>
+    }
+    else
+    {
+        <ul class="tc-list">
+            @foreach (var c in Model.Comments)
+            {
+                var typeKey = c.CommentType.ToLowerInvariant();
+                <li class="tc-item tc-it-@typeKey">
+                    <div class="tc-head">
+                        <strong>@c.AuthorUsername</strong>
+                        <span class="tc-badge @(c.AuthorRole == "Admin" ? "tc-badge-admin" : "tc-badge-emp")">@c.AuthorRole</span>
+                        <span class="tc-type tc-type-@typeKey">@TaskComment.Label(c.CommentType)</span>
+                        <span class="tc-time">@c.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</span>
+                    </div>
+
+                    <div class="tc-body">@c.Message</div>
+
+                    @if (!string.IsNullOrEmpty(c.ScreenshotPath))
+                    {
+                        <a href="@Url.Content("~" + c.ScreenshotPath)" target="_blank" rel="noopener">
+                            <img class="tc-shot" src="@Url.Content("~" + c.ScreenshotPath)" alt="Screenshot from @c.AuthorUsername" loading="lazy" />
+                        </a>
+                    }
+                </li>
+            }
+        </ul>
+    }
+
+    @if (Model.CanReopen)
+    {
+        <form id="reopen-form" class="tc-form tc-form-reopen" method="post" enctype="multipart/form-data"
+              asp-controller="Comments" asp-action="Reopen">
+            <h4>Reopen this task</h4>
+            <p class="tc-hint">Explain what is still wrong. The employee will see this message.</p>
+            <input type="hidden" name="taskId" value="@Model.TaskId" />
+            <textarea name="message" rows="3" maxlength="1000" required placeholder="What is the problem?">@(Model.DraftAction == "Reopen" ? Model.Draft : "")</textarea>
+            <div class="tc-row">
+                <input type="file" name="screenshot" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+                <button type="submit" class="tc-btn tc-btn-warn">Reopen</button>
+            </div>
+            <p class="tc-hint">Optional screenshot: jpg, png or webp, max 2 MB.</p>
+        </form>
+    }
+
+    @if (Model.CanComment)
+    {
+        <form class="tc-form" method="post" enctype="multipart/form-data"
+              asp-controller="Comments" asp-action="Add">
+            <h4>@(Model.IsAdmin ? "Reply" : "Report a problem or reply to the admin")</h4>
+            <input type="hidden" name="taskId" value="@Model.TaskId" />
+            <label class="tc-label" for="tc-type">Message type</label>
+            <select id="tc-type" name="type" class="tc-select">
+                @foreach (var t in TaskComment.TypesFor(Model.IsAdmin))
+                {
+                    <option value="@t" selected="@(t == Model.DefaultType)">@t</option>
+                }
+            </select>
+            <textarea name="message" rows="3" maxlength="1000" required placeholder="Write your message (max 1000 characters)">@(Model.DraftAction == "Add" ? Model.Draft : "")</textarea>
+            <div class="tc-row">
+                <input type="file" name="screenshot" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+                <button type="submit" class="tc-btn">Post comment</button>
+            </div>
+            <p class="tc-hint">Optional screenshot: jpg, png or webp, max 2 MB.</p>
+        </form>
+    }
+</section>
