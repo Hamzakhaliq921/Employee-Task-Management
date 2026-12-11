@@ -1,12 +1,12 @@
 ﻿// STEP 6: NEW file. Save as Services/EmailService.cs
 // It sends the email. It needs DeadlineUtc from your deadline feature.
 using LoginSystem.Models;
+using MailKit;                 // new: fixes both errors
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MimeKit;
-using System.Net.Mail;
 
 namespace LoginSystem.Services
 {
@@ -122,7 +122,7 @@ namespace LoginSystem.Services
         private async Task SendAsync(MimeMessage message)
         {
             using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
-            using var client = new SmtpClient();
+            using var client = new MailKit.Net.Smtp.SmtpClient();
 
             await client.ConnectAsync(_settings.Host, _settings.Port,
                 SecureSocketOptions.StartTls, timeout.Token);
