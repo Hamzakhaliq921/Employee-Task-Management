@@ -1,0 +1,29 @@
+﻿
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# NuGet
+packages/
+
+# User uploads
+LoginSystem/wwwroot/uploads/*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
