@@ -6,6 +6,7 @@
     ViewData["Title"] = "Index";
     var isAdmin = ViewBag.IsAdmin as bool? == true;
     var me = Context.Session.GetString("uname") ?? "";
+    var summaries = ViewBag.CommentInfo as Dictionary<int, TaskCommentSummary>;
 }
 
 @if (TempData["ErrorMessage"] != null)
@@ -21,41 +22,34 @@
         <a asp-action="Create" class="btn btn-primary">+ Add Task</a>
     }
 </p>
+
+<partial name="_DeadlineWarning" model="Model" />
+
 <table class="table">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Title)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Notes)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.IsDone)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CreatedAt)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.OwnerUsername)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.AssignedTo)
-            </th>
+            <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.Notes)</th>
+            <th>@Html.DisplayNameFor(model => model.IsDone)</th>
+            <th>@Html.DisplayNameFor(model => model.CreatedAt)</th>
+            <th>@Html.DisplayNameFor(model => model.OwnerUsername)</th>
+            <th>@Html.DisplayNameFor(model => model.AssignedTo)</th>
+            <th>Deadline</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
+        @foreach (var item in Model)
+        {
+            TaskCommentSummary? cs = null;
+            summaries?.TryGetValue(item.Id, out cs);
+
+            var isMine = !string.IsNullOrEmpty(item.AssignedTo) &&
+            string.Equals(item.AssignedTo, me, StringComparison.OrdinalIgnoreCase);
+
+            <tr>
                 <td>
                     @Html.DisplayFor(modelItem => item.Title)
-
-                    @{
-                        var summaries = ViewBag.CommentInfo as Dictionary<int, TaskCommentSummary>;
-                        TaskCommentSummary? cs = null;
-                        summaries?.TryGetValue(item.Id, out cs);
-                    }
 
                     @if (cs != null)
                     {
@@ -67,32 +61,25 @@
                             </span>
                         }
 
-                        @if (cs.Unseen > 0)
+                        if (cs.Unseen > 0)
                         {
                             <span class="badge-comments" title="New messages">💬 @cs.Unseen</span>
                         }
                     }
                 </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Notes)
-            </td>
-            <td>
+                <td>@Html.DisplayFor(modelItem => item.Notes)</td>
+                <td>
                     @if (item.IsDone)
                     {
                         <span class="badge bg-success">Done</span>
                     }
                     else
                     {
-
                         <span class="badge bg-secondary">Pending</span>
                     }
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CreatedAt)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.OwnerUsername)
-            </td>
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.CreatedAt)</td>
+                <td>@Html.DisplayFor(modelItem => item.OwnerUsername)</td>
                 <td>
                     @if (string.IsNullOrEmpty(item.AssignedTo))
                     {
@@ -103,12 +90,11 @@
                         @item.AssignedTo
                     }
                 </td>
-                <td>
-                    @{
-                        var isMine = !string.IsNullOrEmpty(item.AssignedTo) &&
-                        string.Equals(item.AssignedTo, me, StringComparison.OrdinalIgnoreCase);
-                    }
 
+                @* Deadline cell: must come before the actions cell *@
+                <td><partial name="_DeadlineBadge" model="item" /></td>
+
+                <td>
                     <a asp-action="Details" asp-route-id="@item.Id">Details</a>
 
                     @if (!item.IsDone)
@@ -145,7 +131,7 @@
                         <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
                     }
                 </td>
-        </tr>
-}
+            </tr>
+        }
     </tbody>
 </table>

@@ -34,6 +34,7 @@
                 </select>
                 <span asp-validation-for="AssignedTo" class="text-danger"></span>
             </div>
+            <partial name="_DeadlineInput" />
             <div class="form-group">
                 <label asp-for="CreatedAt" class="control-label"></label>
                 <input asp-for="CreatedAt" class="form-control" />

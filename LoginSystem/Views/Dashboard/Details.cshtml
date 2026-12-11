@@ -47,7 +47,15 @@
         <dd class="col-sm-10">
             @(string.IsNullOrEmpty(Model.AssignedTo) ? "Unassigned" : Model.AssignedTo)
         </dd>
+
         @* ===== end of new code ===== *@
+
+        <dt class="col-sm-2">
+            Deadline
+        </dt>
+        <dd class="col-sm-10">
+            <partial name="_DeadlineBadge" model="Model" />
+        </dd>
 
     </dl>
 </div>

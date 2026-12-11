@@ -1,0 +1,15 @@
+﻿@model IEnumerable<LoginSystem.Models.TodoItem>
+@using LoginSystem.Services
+@{
+    var me = Context.Session.GetString("uname");
+    var admin = Context.Session.GetString("role") == "Admin";
+    var mine = Model.Where(t => admin || t.AssignedTo == me).ToList();
+    var overdue = mine.Count(t => DeadlineHelper.Status(t) == "Overdue");
+    var soon = mine.Count(t => DeadlineHelper.IsDueSoon(t));
+}
+@if (overdue + soon > 0)
+{
+    <div class="alert alert-warning" role="alert">
+        ⚠ Overdue tasks: <strong>@overdue</strong>. Due within 24 hours: <strong>@soon</strong>.
+    </div>
+}

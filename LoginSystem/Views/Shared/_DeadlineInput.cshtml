@@ -1,0 +1,15 @@
+﻿@{
+    var state = ViewData.ModelState["deadlineInput"];
+    var value = state?.AttemptedValue ?? ViewData["DeadlineInput"] as string;
+}
+<div class="mb-3">
+    <label for="deadlineInput" class="form-label">Deadline (Pakistan time, optional)</label>
+    <input type="datetime-local" id="deadlineInput" name="deadlineInput" value="@value" class="form-control" />
+    @if (state != null)
+    {
+        foreach (var e in state.Errors)
+        {
+            <span class="text-danger">@e.ErrorMessage</span>
+        }
+    }
+</div>

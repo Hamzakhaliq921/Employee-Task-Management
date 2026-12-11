@@ -1,7 +1,8 @@
-﻿using LoginSystem.Models;
+﻿
+using LoginSystem.Models;
 using LoginSystem.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;   //new added: needed for SelectList (the assignee dropdown)
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace LoginSystem.Controllers
@@ -15,29 +16,35 @@ namespace LoginSystem.Controllers
             this.db = db;
         }
 
-        private string? CurrentUser() => HttpContext.Session.GetString("uname");
-        private bool IsAdmin() => HttpContext.Session.GetString("role") == "Admin";
+        private string? CurrentUser() =>
+            HttpContext.Session.GetString("uname");
 
-        //new added: fills the "Assigned to" dropdown with all non-admin users
-        private async Task LoadAssigneesAsync(string? selected = null)   //new added: selected = name to pre-select (used in Edit)
-        {   //new added
-            var names = await db.Users   //new added: query the Users table
-                .Where(u => u.Role != "Admin")   //new added: only employees can receive tasks
-                .OrderBy(u => u.Username)   //new added: alphabetical list
-                .Select(u => u.Username)   //new added: we only need the names
-                .ToListAsync();   //new added: run the query
+        private bool IsAdmin() =>
+            HttpContext.Session.GetString("role") == "Admin";
 
-            ViewBag.Assignees = new SelectList(names, selected);   //new added: pass the dropdown items to the view
-        }   //new added
+        // Load employees for the assignment dropdown
+        private async Task LoadAssigneesAsync(string? selected = null)
+        {
+            var names = await db.Users
+                .Where(u => u.Role != "Admin")
+                .OrderBy(u => u.Username)
+                .Select(u => u.Username)
+                .ToListAsync();
 
-        //new added: server-side check that the assigned name is a real employee (stops form tampering)
-        private async Task<bool> AssigneeExistsAsync(string? name)   //new added
-        {   //new added
-            if (string.IsNullOrWhiteSpace(name)) return true;   //new added: empty means "Unassigned", which is allowed
-            return await db.Users.AnyAsync(u => u.Username == name && u.Role != "Admin");   //new added: name must exist and not be admin
-        }   //new added
+            ViewBag.Assignees = new SelectList(names, selected);
+        }
 
-        // Returns a redirect if the user isn't allowed, otherwise null
+        // Check that the assigned username is a real employee
+        private async Task<bool> AssigneeExistsAsync(string? name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                return true;
+
+            return await db.Users.AnyAsync(
+                u => u.Username == name && u.Role != "Admin");
+        }
+
+        // Login and Admin permission check
         private IActionResult? Guard(bool adminOnly = false)
         {
             if (string.IsNullOrEmpty(CurrentUser()))
@@ -48,14 +55,16 @@ namespace LoginSystem.Controllers
                 TempData["ErrorMessage"] = "Only admin can do that.";
                 return RedirectToAction("Index");
             }
+
             return null;
         }
 
-        // ---------- everyone ----------
+        // ---------- Everyone ----------
 
         public async Task<IActionResult> Index()
         {
-            var g = Guard(); if (g != null) return g;
+            var g = Guard();
+            if (g != null) return g;
 
             ViewBag.uname = CurrentUser();
             ViewBag.IsAdmin = IsAdmin();
@@ -64,8 +73,10 @@ namespace LoginSystem.Controllers
                 .OrderBy(x => x.IsDone)
                 .ThenByDescending(x => x.CreatedAt)
                 .ToListAsync();
-            // NEW: Load comment summaries
-            ViewBag.CommentInfo = await TaskCommentQueries.GetSummariesAsync(
+
+            // Load comment summaries
+            ViewBag.CommentInfo =
+                await TaskCommentQueries.GetSummariesAsync(
                     db,
                     CurrentUser(),
                     IsAdmin()
@@ -76,44 +87,61 @@ namespace LoginSystem.Controllers
 
         public async Task<IActionResult> Details(int? id)
         {
-            var g = Guard(); if (g != null) return g;
+            var g = Guard();
+            if (g != null) return g;
+
             if (id == null) return NotFound();
 
-            var item = await db.TodoItems.FirstOrDefaultAsync(x => x.Id == id);
+            var item = await db.TodoItems
+                .FirstOrDefaultAsync(x => x.Id == id);
+
             if (item == null) return NotFound();
 
             ViewBag.IsAdmin = IsAdmin();
+
             return View(item);
         }
 
-        // Only the assigned person can mark done. Only admin can reopen.
+        // Only the assigned employee can mark a task done.
+        // Reopening is handled through the Comments feature.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SetDone(int id, bool done)
         {
-            var g = Guard(); if (g != null) return g;
+            var g = Guard();
+            if (g != null) return g;
 
-            var item = await db.TodoItems.FindAsync(id);   //new added: load the task first, because the rule depends on its AssignedTo
-            if (item == null) return NotFound();   //new added: moved up so we check the task before the rules
+            var item = await db.TodoItems.FindAsync(id);
+            if (item == null) return NotFound();
 
-            if (done)   //new added: someone is trying to mark the task as done
-            {   //new added
-                var isAssignee = !string.IsNullOrEmpty(item.AssignedTo) &&   //new added: task must be assigned to somebody
-                    string.Equals(item.AssignedTo, CurrentUser(), StringComparison.OrdinalIgnoreCase);   //new added: and that somebody must be the logged-in user
+            if (done)
+            {
+                var isAssignee =
+                    !string.IsNullOrEmpty(item.AssignedTo) &&
+                    string.Equals(
+                        item.AssignedTo,
+                        CurrentUser(),
+                        StringComparison.OrdinalIgnoreCase
+                    );
 
-                if (!isAssignee)   //new added: everyone else is blocked, even if they type the URL manually
-                {   //new added
-                    TempData["ErrorMessage"] = "Only the person assigned to this task can mark it done.";   //new added: message shown on dashboard
-                    return RedirectToAction("Index");   //new added: go back without saving
-                }   //new added
-            }   //new added
+                if (!isAssignee)
+                {
+                    TempData["ErrorMessage"] =
+                        "Only the person assigned to this task can mark it done.";
+
+                    return RedirectToAction("Index");
+                }
+            }
             else
             {
-                TempData["ErrorMessage"] = "To reopen a task, use the form on its Details page and explain the problem.";
+                TempData["ErrorMessage"] =
+                    "To reopen a task, use the form on its Details page and explain the problem.";
+
                 return RedirectToAction(nameof(Details), new { id });
             }
 
             item.IsDone = done;
+
             if (done)
             {
                 db.TaskComments.Add(new TaskComment
@@ -128,6 +156,7 @@ namespace LoginSystem.Controllers
             }
 
             await db.SaveChangesAsync();
+
             return RedirectToAction("Index");
         }
 
@@ -139,116 +168,212 @@ namespace LoginSystem.Controllers
             return RedirectToAction("Login", "Home");
         }
 
-        // ---------- admin only ----------
+        // ---------- Admin Only ----------
 
-        public async Task<IActionResult> Create()   //new added: changed from IActionResult to async Task so we can load the dropdown
+        // CREATE GET
+        public async Task<IActionResult> Create()
         {
-            var g = Guard(adminOnly: true); if (g != null) return g;
-            await LoadAssigneesAsync();   //new added: fill the "Assigned to" dropdown
+            var g = Guard(adminOnly: true);
+            if (g != null) return g;
+
+            await LoadAssigneesAsync();
+
             return View();
         }
 
+        // CREATE POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Title,Notes,AssignedTo")] TodoItem item)   //new added: AssignedTo added to Bind so the form value is accepted
+        public async Task<IActionResult> Create(
+            [Bind("Title,Notes,AssignedTo")] TodoItem item,
+            string? deadlineInput)
         {
-            var g = Guard(adminOnly: true); if (g != null) return g;
+            var g = Guard(adminOnly: true);
+            if (g != null) return g;
 
-            if (!await AssigneeExistsAsync(item.AssignedTo))   //new added: reject a name that is not a real employee
-                ModelState.AddModelError("AssignedTo", "Select a valid employee.");   //new added: error shown under the dropdown
+            if (!await AssigneeExistsAsync(item.AssignedTo))
+            {
+                ModelState.AddModelError(
+                    "AssignedTo",
+                    "Select a valid employee.");
+            }
+
+            // Validate the deadline
+            if (!DeadlineHelper.TryRead(
+                deadlineInput,
+                null,
+                out var deadline,
+                out var deadlineError))
+            {
+                ModelState.AddModelError(
+                    "deadlineInput",
+                    deadlineError);
+            }
 
             if (!ModelState.IsValid)
             {
-                await LoadAssigneesAsync(item.AssignedTo);   //new added: reload dropdown, otherwise the view crashes on error
+                await LoadAssigneesAsync(item.AssignedTo);
+
+                // Preserve the entered deadline if validation fails
+                ViewData["DeadlineInput"] = deadlineInput;
+
                 return View(item);
             }
 
-            item.AssignedTo = string.IsNullOrWhiteSpace(item.AssignedTo) ? null : item.AssignedTo;   //new added: save empty selection as NULL
-            item.OwnerUsername = CurrentUser();   // who created it (admin)
+            item.AssignedTo =
+                string.IsNullOrWhiteSpace(item.AssignedTo)
+                    ? null
+                    : item.AssignedTo;
+
+            item.OwnerUsername = CurrentUser();
             item.CreatedAt = DateTime.UtcNow;
             item.IsDone = false;
 
+            // Save deadline
+            item.DeadlineUtc = deadline;
+
             db.TodoItems.Add(item);
+
             await db.SaveChangesAsync();
+
             return RedirectToAction("Index");
         }
 
+        // EDIT GET
         public async Task<IActionResult> Edit(int? id)
         {
-            var g = Guard(adminOnly: true); if (g != null) return g;
+            var g = Guard(adminOnly: true);
+            if (g != null) return g;
+
             if (id == null) return NotFound();
 
             var item = await db.TodoItems.FindAsync(id);
+
             if (item == null) return NotFound();
 
             if (item.IsDone)
             {
-                TempData["ErrorMessage"] = "A completed task can't be edited. Reopen it first.";
+                TempData["ErrorMessage"] =
+                    "A completed task can't be edited. Reopen it first.";
+
                 return RedirectToAction(nameof(Details), new { id });
             }
 
+            await LoadAssigneesAsync(item.AssignedTo);
 
-            await LoadAssigneesAsync(item.AssignedTo);   //new added: fill dropdown and pre-select the current assignee
+            // Display existing deadline in the input
+            ViewData["DeadlineInput"] =
+                DeadlineHelper.ToInput(item.DeadlineUtc);
+
             return View(item);
         }
 
+        // EDIT POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, TodoItem input)
+        public async Task<IActionResult> Edit(
+            int id,
+            TodoItem input,
+            string? deadlineInput)
         {
-            var g = Guard(adminOnly: true); if (g != null) return g;
+            var g = Guard(adminOnly: true);
+            if (g != null) return g;
+
             if (id != input.Id) return NotFound();
 
+            // Load the existing database task
             var item = await db.TodoItems.FindAsync(id);
+
             if (item == null) return NotFound();
 
             if (item.IsDone)
             {
-                TempData["ErrorMessage"] = "A completed task can't be edited. Reopen it first.";
+                TempData["ErrorMessage"] =
+                    "A completed task can't be edited. Reopen it first.";
+
                 return RedirectToAction(nameof(Details), new { id });
             }
 
+            // Validate deadline using the existing deadline as fallback
+            if (!DeadlineHelper.TryRead(
+                deadlineInput,
+                item.DeadlineUtc,
+                out var deadline,
+                out var deadlineError))
+            {
+                ModelState.AddModelError(
+                    "deadlineInput",
+                    deadlineError);
+            }
 
-            if (!await AssigneeExistsAsync(input.AssignedTo))   //new added: reject a name that is not a real employee
-                ModelState.AddModelError("AssignedTo", "Select a valid employee.");   //new added: error shown under the dropdown
+            if (!await AssigneeExistsAsync(input.AssignedTo))
+            {
+                ModelState.AddModelError(
+                    "AssignedTo",
+                    "Select a valid employee.");
+            }
 
             if (!ModelState.IsValid)
             {
-                await LoadAssigneesAsync(input.AssignedTo);   //new added: reload dropdown when validation fails
+                await LoadAssigneesAsync(input.AssignedTo);
+
+                // Preserve entered deadline
+                ViewData["DeadlineInput"] = deadlineInput;
+
                 return View(input);
             }
 
+            // Update existing task
             item.Title = input.Title;
             item.Notes = input.Notes;
-            item.AssignedTo = string.IsNullOrWhiteSpace(input.AssignedTo) ? null : input.AssignedTo;   //new added: save the new assignee (or NULL for unassigned)
+
+            item.AssignedTo =
+                string.IsNullOrWhiteSpace(input.AssignedTo)
+                    ? null
+                    : input.AssignedTo;
+
             item.IsDone = input.IsDone;
+
+            // Save updated deadline
+            item.DeadlineUtc = deadline;
+
             await db.SaveChangesAsync();
+
             return RedirectToAction("Index");
         }
 
+        // DELETE GET
         public async Task<IActionResult> Delete(int? id)
         {
-            var g = Guard(adminOnly: true); if (g != null) return g;
+            var g = Guard(adminOnly: true);
+            if (g != null) return g;
+
             if (id == null) return NotFound();
 
-            var item = await db.TodoItems.FirstOrDefaultAsync(x => x.Id == id);
+            var item = await db.TodoItems
+                .FirstOrDefaultAsync(x => x.Id == id);
+
             if (item == null) return NotFound();
 
             return View(item);
         }
 
+        // DELETE POST
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var g = Guard(adminOnly: true); if (g != null) return g;
+            var g = Guard(adminOnly: true);
+            if (g != null) return g;
 
             var item = await db.TodoItems.FindAsync(id);
+
             if (item != null)
             {
                 db.TodoItems.Remove(item);
                 await db.SaveChangesAsync();
             }
+
             return RedirectToAction("Index");
         }
     }

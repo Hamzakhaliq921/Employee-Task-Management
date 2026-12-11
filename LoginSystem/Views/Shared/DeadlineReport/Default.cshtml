@@ -1,0 +1,55 @@
+﻿@model List<LoginSystem.Models.TodoItem>
+@using LoginSystem.Services
+@{
+    string[] statuses = { "Overdue", "Due Today", "Upcoming", "Completed", "No deadline" };
+    var urgent = Model.Where(t => DeadlineHelper.Status(t) == "Overdue" || DeadlineHelper.IsDueSoon(t)).ToList();
+}
+<div class="dl-card">
+    <h4>Deadlines by employee</h4>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr><th>Employee</th>@foreach (var s in statuses) {
+                <th>@s</th>
+                                }
+</tr>
+            </thead>
+            <tbody>
+                @foreach (var g in Model.GroupBy(t => string.IsNullOrEmpty(t.AssignedTo) ? "Unassigned" : t.AssignedTo).OrderBy(g => g.Key))
+                {
+                    <tr>
+                        <td>@g.Key</td>
+                        @foreach (var s in statuses)
+                        {
+                            <td>@g.Count(t => DeadlineHelper.Status(t) == s)</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Overdue and due soon</h4>
+    @if (!urgent.Any())
+    {
+        <p>No tasks need attention.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Task</th><th>Employee</th><th>Deadline</th></tr></thead>
+                <tbody>
+                    @foreach (var t in urgent)
+                    {
+                        <tr>
+                            <td><a asp-controller="Dashboard" asp-action="Details" asp-route-id="@t.Id">@t.Title</a></td>
+                            <td>@(t.AssignedTo ?? "Unassigned")</td>
+                            <td><partial name="_DeadlineBadge" model="t" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

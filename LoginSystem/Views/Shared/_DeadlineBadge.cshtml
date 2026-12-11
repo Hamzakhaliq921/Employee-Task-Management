@@ -1,0 +1,17 @@
+﻿@model LoginSystem.Models.TodoItem
+@using LoginSystem.Services
+@{
+    var status = DeadlineHelper.Status(Model);
+    var css = status.ToLower().Replace(" ", "-");
+}
+<div class="deadline">
+    @if (Model.DeadlineUtc != null)
+    {
+        <span>@DeadlineHelper.ToLocal(Model.DeadlineUtc.Value).ToString("dd MMM yyyy, hh:mm tt")</span>
+    }
+    <span class="dl-badge dl-@css">@status</span>
+    @if (DeadlineHelper.IsDueSoon(Model))
+    {
+        <span class="dl-soon">⚠ Due soon</span>
+    }
+</div>

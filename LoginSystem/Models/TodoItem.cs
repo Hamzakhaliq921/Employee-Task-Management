@@ -18,4 +18,5 @@ public partial class TodoItem
     public string? OwnerUsername { get; set; }
 
     public string? AssignedTo { get; set; }
+    public DateTime? DeadlineUtc { get; set; }
 }
