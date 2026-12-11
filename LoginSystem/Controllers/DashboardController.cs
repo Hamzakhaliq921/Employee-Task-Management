@@ -10,10 +10,12 @@ namespace LoginSystem.Controllers
     public class DashboardController : Controller
     {
         private readonly AppDbContext db;
+        private readonly EmailService _email;
 
-        public DashboardController(AppDbContext db)
+        public DashboardController(AppDbContext db, EmailService email)
         {
             this.db = db;
+            _email = email;
         }
 
         private string? CurrentUser() =>
@@ -236,6 +238,14 @@ namespace LoginSystem.Controllers
 
             await db.SaveChangesAsync();
 
+            // Send task assignment email
+            var emailWarning = await _email.NotifyAssigneeAsync(
+                item.Id,
+                CurrentUser());
+
+            if (emailWarning != null)
+                TempData["ErrorMessage"] = emailWarning;
+
             return RedirectToAction("Index");
         }
 
@@ -338,6 +348,14 @@ namespace LoginSystem.Controllers
             item.DeadlineUtc = deadline;
 
             await db.SaveChangesAsync();
+
+            // Send task assignment email
+            var emailWarning = await _email.NotifyAssigneeAsync(
+                item.Id,
+                CurrentUser());
+
+            if (emailWarning != null)
+                TempData["ErrorMessage"] = emailWarning;
 
             return RedirectToAction("Index");
         }

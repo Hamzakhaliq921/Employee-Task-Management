@@ -75,3 +75,13 @@
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
+<script>
+    const createForm = document.querySelector('form[action$="/Create"]');
+    createForm?.addEventListener('submit', e => {
+    setTimeout(() => {
+    if (!e.defaultPrevented)
+    createForm.querySelector('[type="submit"]').disabled = true;
+    }, 0);
+    });
+</script>
+

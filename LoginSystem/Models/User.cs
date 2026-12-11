@@ -30,5 +30,9 @@ public partial class User
     [BindNever]      // a user can never set their own role by tampering with the form
     [ValidateNever]  // Role isn't posted by Register/Login, so skip the implicit "required" check
     public string Role { get; set; } = "Employee";
+
+    [EmailAddress]
+    [StringLength(256)]
+    public string? Email { get; set; }
     public UserProfile? Profile { get; set; }
 }

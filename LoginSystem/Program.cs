@@ -30,6 +30,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     )
 );
 
+builder.Services.Configure<EmailSettings>
+(builder.Configuration.GetSection("Email"));
+builder.Services.AddScoped<EmailService>();
+
+
 var app = builder.Build();
 // ONE-TIME: hash existing plain-text passwords (remove after first run)
 using (var scope = app.Services.CreateScope())
