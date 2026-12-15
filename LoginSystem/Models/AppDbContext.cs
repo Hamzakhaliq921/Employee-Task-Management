@@ -20,6 +20,7 @@ public partial class AppDbContext : DbContext
     public DbSet<UserProfile> UserProfiles { get; set; }
     public DbSet<TaskComment> TaskComments { get; set; }
     public DbSet<TaskCommentRead> TaskCommentReads { get; set; }
+    public DbSet<TaskSubtask> TaskSubtasks { get; set; }
 
     public DbSet<Attendance> Attendances { get; set; }
 
