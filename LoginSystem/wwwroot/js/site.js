@@ -1,4 +1,13 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
+﻿document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("table").forEach(function (table) {
+        table.classList.add("responsive-table");
+        const headers = Array.from(table.querySelectorAll("thead th"))
+            .map(th => th.textContent.trim());
+        table.querySelectorAll("tbody tr").forEach(function (tr) {
+            const skip = tr.classList.contains("st-row");
+            Array.from(tr.children).forEach(function (td, i) {
+                td.setAttribute("data-label", skip ? "" : (headers[i] || ""));
+            });
+        });
+    });
+});
