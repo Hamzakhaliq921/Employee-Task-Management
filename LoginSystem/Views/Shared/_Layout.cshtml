@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -10,6 +9,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/LoginSystem.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/deadline.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/subtasks.css" asp-append-version="true" />
 
     <style>
         .app-navbar {
@@ -17,21 +17,21 @@
             padding: 14px 0;
         }
 
-        .app-navbar .navbar-brand {
-            color: white;
-            font-size: 23px;
-            font-weight: 700;
-        }
+            .app-navbar .navbar-brand {
+                color: white;
+                font-size: 23px;
+                font-weight: 700;
+            }
 
-        .app-navbar .nav-link {
-            color: #cbd5e1;
-            margin-left: 15px;
-            transition: 0.3s;
-        }
+            .app-navbar .nav-link {
+                color: #cbd5e1;
+                margin-left: 15px;
+                transition: 0.3s;
+            }
 
-        .app-navbar .nav-link:hover {
-            color: white;
-        }
+                .app-navbar .nav-link:hover {
+                    color: white;
+                }
 
         .logout-btn {
             background: #dc2626;
@@ -43,10 +43,10 @@
             transition: 0.3s;
         }
 
-        .logout-btn:hover {
-            background: #b91c1c;
-            color: white;
-        }
+            .logout-btn:hover {
+                background: #b91c1c;
+                color: white;
+            }
 
         .app-footer {
             background: #172554;
@@ -55,12 +55,10 @@
             margin-top: 40px;
         }
 
-        .app-footer a {
-            color: white;
-            text-decoration: none;
-        }
-
-
+            .app-footer a {
+                color: white;
+                text-decoration: none;
+            }
 
         .profile-container {
             max-width: 650px;
@@ -119,8 +117,10 @@
                 height: 100%;
                 object-fit: cover;
             }
-
     </style>
+
+    @* keep this LAST in head so it can override everything above *@
+    <link rel="stylesheet" href="~/css/responsive.css" asp-append-version="true" />
 </head>
 
 <body>
@@ -128,7 +128,7 @@
     @if (ViewData["HideHeader"] as bool? != true)
     {
         <header>
-            <nav class="navbar navbar-expand-sm app-navbar shadow">
+            <nav class="navbar navbar-expand-md app-navbar shadow">
                 <div class="container">
 
                     <a class="navbar-brand"
@@ -140,7 +140,10 @@
                     <button class="navbar-toggler bg-light"
                             type="button"
                             data-bs-toggle="collapse"
-                            data-bs-target="#mainNavbar">
+                            data-bs-target="#mainNavbar"
+                            aria-controls="mainNavbar"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
 
@@ -178,7 +181,7 @@
                             var navImg = Context.Session.GetString("uimg");
                             var navInitial = navName.Length > 0 ? navName.Substring(0, 1).ToUpper() : "?";
 
-                            <div class="d-flex align-items-center gap-3">
+                            <div class="nav-right d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3 mt-3 mt-md-0">
 
                                 <a asp-controller="Profile" asp-action="Index" class="nav-profile" title="My Profile">
                                     <span class="nav-avatar">
@@ -197,6 +200,7 @@
                                 <form asp-controller="Dashboard"
                                       asp-action="Logout"
                                       method="post"
+                                      class="nav-logout-form"
                                       onsubmit="return confirm('Are you sure you want to logout?');">
                                     <button type="submit" class="logout-btn">Logout</button>
                                 </form>
