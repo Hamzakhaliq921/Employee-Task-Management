@@ -6,7 +6,7 @@
 
 <link rel="stylesheet" href="~/css/create.css" />
 
-<h1>Create</h1>
+<h1>Create Task</h1>
 
 <hr />
 
@@ -23,12 +23,6 @@
                 <span asp-validation-for="Title" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Notes" class="control-label"></label>
-                <input asp-for="Notes" class="form-control" />
-                <span asp-validation-for="Notes" class="text-danger"></span>
-            </div>
-
             <div class="mb-3">
                 <label asp-for="AssignedTo" class="form-label"></label>
 
@@ -39,6 +33,12 @@
                 </select>
 
                 <span asp-validation-for="AssignedTo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Notes" class="control-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
             </div>
 
             <!-- Deadline input -->
@@ -64,7 +64,7 @@
             </div>
 
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Create Task" class="btn btn-primary" />
             </div>
 
         </form>
@@ -75,13 +75,13 @@
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
+
 <script>
     const createForm = document.querySelector('form[action$="/Create"]');
     createForm?.addEventListener('submit', e => {
-    setTimeout(() => {
-    if (!e.defaultPrevented)
-    createForm.querySelector('[type="submit"]').disabled = true;
-    }, 0);
+        setTimeout(() => {
+            if (!e.defaultPrevented)
+                createForm.querySelector('[type="submit"]').disabled = true;
+        }, 0);
     });
 </script>
-
