@@ -1,5 +1,4 @@
-﻿
-using LoginSystem.Models;
+﻿using LoginSystem.Models;
 using LoginSystem.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -132,6 +131,21 @@ namespace LoginSystem.Controllers
                         "Only the person assigned to this task can mark it done.";
 
                     return RedirectToAction("Index");
+                }
+
+                // new: block manual "Mark done" while subtasks are unfinished
+                var totalSubtasks = await db.TaskSubtasks
+                    .CountAsync(s => s.TodoItemId == item.Id);                       // new
+
+                var doneSubtasks = await db.TaskSubtasks
+                    .CountAsync(s => s.TodoItemId == item.Id && s.IsDone);           // new
+
+                if (totalSubtasks > 0 && doneSubtasks < totalSubtasks)
+                {
+                    TempData["ErrorMessage"] =
+                        $"Complete all subtasks first ({doneSubtasks}/{totalSubtasks} done).";
+
+                    return RedirectToAction("Index");   // was: Details
                 }
             }
             else
