@@ -14,7 +14,8 @@
     <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
 }
 <link rel="stylesheet" href="~/css/index.css" />
-<h1>TASK LIST</h1>
+<link rel="stylesheet" href="~/css/subtasks.css" asp-append-version="true" />
+<h1>Task List</h1>
 
 <p>
     @if (isAdmin)
@@ -35,6 +36,7 @@
             <th>@Html.DisplayNameFor(model => model.OwnerUsername)</th>
             <th>@Html.DisplayNameFor(model => model.AssignedTo)</th>
             <th>Deadline</th>
+            <th>Progress</th>
             <th></th>
         </tr>
     </thead>
@@ -49,7 +51,12 @@
 
             <tr>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Title)
+                    @* Arrow in front of the task title *@
+                    <button type="button" class="st-arrow" data-target="st-row-@item.Id"
+                            aria-expanded="false" title="Show subtasks">
+                        &#9662;
+                    </button>
+                    <span class="st-title">@Html.DisplayFor(modelItem => item.Title)</span>
 
                     @if (cs != null)
                     {
@@ -94,44 +101,91 @@
                 @* Deadline cell: must come before the actions cell *@
                 <td><partial name="_DeadlineBadge" model="item" /></td>
 
+                @* Progress bar only (arrow is now in front of the title) *@
+                <td>@await Component.InvokeAsync("SubtaskProgress", new { taskId = item.Id })</td>
+
                 <td>
-                    <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                    <div class="row-actions">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="act-view">Details</a>
 
-                    @if (!item.IsDone)
-                    {
-                        if (isMine)
+                        @if (!item.IsDone)
                         {
-                            <form asp-action="SetDone" asp-route-id="@item.Id" method="post" class="d-inline">
-                                <input type="hidden" name="done" value="true" />
-                                <button type="submit" class="btn btn-sm btn-success">Mark done</button>
-                            </form>
+                            if (isMine)
+                            {
+                                <form asp-action="SetDone" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    <input type="hidden" name="done" value="true" />
+                                    <button type="submit" class="btn btn-sm btn-success">Mark done</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <small class="text-muted">
+                                    @(string.IsNullOrEmpty(item.AssignedTo) ? "Not assigned" : "Waiting for " + item.AssignedTo)
+                                </small>
+                            }
                         }
-                        else
+                        else if (isAdmin)
                         {
-                            <small class="text-muted">
-                                @(string.IsNullOrEmpty(item.AssignedTo) ? "Not assigned" : "Waiting for " + item.AssignedTo)
-                            </small>
+                            <a asp-controller="Dashboard"
+                               asp-action="Details"
+                               asp-route-id="@item.Id"
+                               asp-fragment="reopen-form"
+                               class="act-edit">
+                                Reopen…
+                            </a>
                         }
-                    }
-                    else if (isAdmin)
-                    {
-                        <a asp-controller="Dashboard"
-                           asp-action="Details"
-                           asp-route-id="@item.Id"
-                           asp-fragment="reopen-form">
-                            Reopen…
-                        </a>
-                    }
 
-                    @if (isAdmin && !item.IsDone)
-                    {
-                        <span> | </span>
-                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
-                        <span> | </span>
-                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-                    }
+                        @if (isAdmin && !item.IsDone)
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="act-edit">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="act-del">Delete</a>
+                        }
+                    </div>
+                </td>
+            </tr>
+
+            @* Expandable subtask panel for this task *@
+            <tr class="st-row" id="st-row-@item.Id">
+                <td>
+                    @await Component.InvokeAsync("SubtaskPanel", new { taskId = item.Id })
                 </td>
             </tr>
         }
     </tbody>
 </table>
+
+<script>
+    (function () {
+        function setOpen(btn, open) {
+            var row = document.getElementById(btn.dataset.target);
+            if (!row) return;
+            row.classList.toggle('st-show', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.classList.toggle('st-open', open);
+        }
+
+        // make each expandable row span the full table width
+        document.querySelectorAll('.st-row > td').forEach(function (td) {
+            var table = td.closest('table');
+            td.colSpan = table.querySelectorAll('thead th').length || 1;
+        });
+
+        // click handling that works for every arrow on the page
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.st-arrow');
+            if (!btn) return;
+            e.preventDefault();
+            setOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
+        });
+
+        // after add/tick/delete the page reloads: reopen the same task's panel
+        var m = location.hash.match(/^#subtasks-(\d+)$/);
+        if (m) {
+            var btn = document.querySelector('.st-arrow[data-target="st-row-' + m[1] + '"]');
+            if (btn) {
+                setOpen(btn, true);
+                document.getElementById('st-row-' + m[1]).scrollIntoView({ block: 'center' });
+            }
+        }
+    })();
+</script>
