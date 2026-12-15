@@ -1,0 +1,75 @@
+﻿@model LoginSystem.Models.SubtaskPanelViewModel
+@{
+    var msgHere = (TempData["SubtaskTaskId"] as string) == Model.TaskId.ToString();
+}
+
+<div class="st-card" id="subtasks-@Model.TaskId">
+    <div class="st-head">
+        <h3>Subtasks</h3>
+        @if (Model.Total > 0)
+        {
+            <span class="st-count">@Model.Done / @Model.Total done</span>
+        }
+    </div>
+
+    @if (msgHere && TempData["SubtaskSuccess"] != null)
+    {
+        <div class="st-alert st-ok">@TempData["SubtaskSuccess"]</div>
+    }
+    @if (msgHere && TempData["SubtaskError"] != null)
+    {
+        <div class="st-alert st-err">@TempData["SubtaskError"]</div>
+    }
+
+    @if (Model.Total > 0)
+    {
+        <div class="st-progress-row">
+            <div class="st-bar"><div class="st-fill @(Model.Percent == 100 ? "st-full" : "")" style="width:@(Model.Percent)%"></div></div>
+            <strong>@Model.Percent%</strong>
+        </div>
+    }
+
+    @if (Model.Total == 0)
+    {
+        <p class="st-empty">No subtasks yet.@(Model.CanEdit ? " Add the first step below." : "")</p>
+    }
+    else
+    {
+        <ul class="st-list">
+            @foreach (var s in Model.Items)
+            {
+                <li class="@(s.IsDone ? "st-done" : "")">
+                    @if (Model.CanEdit)
+                    {
+                        <form asp-controller="Subtasks" asp-action="Toggle" method="post" class="st-toggle">
+                            <input type="hidden" name="id" value="@s.Id" />
+                            <input type="checkbox" id="stc-@s.Id" @(s.IsDone ? "checked" : "") onchange="this.form.submit()" />
+                            <label for="stc-@s.Id">@s.Title</label>
+                        </form>
+                        <form asp-controller="Subtasks" asp-action="Delete" method="post"
+                              onsubmit="return confirm('Delete this subtask?');">
+                            <input type="hidden" name="id" value="@s.Id" />
+                            <button type="submit" class="st-del" title="Delete">&times;</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="st-toggle">
+                            <input type="checkbox" disabled @(s.IsDone ? "checked" : "") />
+                            <span>@s.Title</span>
+                        </span>
+                    }
+                </li>
+            }
+        </ul>
+    }
+
+    @if (Model.CanEdit)
+    {
+        <form asp-controller="Subtasks" asp-action="Add" method="post" class="st-add">
+            <input type="hidden" name="taskId" value="@Model.TaskId" />
+            <input type="text" name="title" maxlength="200" placeholder="Add a subtask..." required />
+            <button type="submit">Add</button>
+        </form>
+    }
+</div>
