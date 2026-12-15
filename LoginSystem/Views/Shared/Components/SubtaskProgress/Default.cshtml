@@ -1,0 +1,13 @@
+﻿@model LoginSystem.Models.SubtaskPanelViewModel
+
+@if (Model.Total == 0)
+{
+    <span class="st-muted">—</span>
+}
+else
+{
+    <div class="st-mini">
+        <div class="st-bar"><div class="st-fill @(Model.Percent == 100 ? "st-full" : "")" style="width:@(Model.Percent)%"></div></div>
+        <small>@Model.Done/@Model.Total · @Model.Percent%</small>
+    </div>
+}
