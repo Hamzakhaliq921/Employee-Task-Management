@@ -1,0 +1,148 @@
+﻿.rp-sub {
+    margin: -2px 0 22px;
+    color: var(--muted);
+}
+
+/* ---------- Stat cards ---------- */
+.rp-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.rp-stat {
+    position: relative;
+    padding: 20px 22px 20px 26px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+    .rp-stat::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 5px;
+        background: var(--accent);
+    }
+
+.rp-stat-label {
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.rp-stat-value {
+    margin-top: 6px;
+    color: var(--accent);
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.rp-total {
+    --accent: #2563eb;
+}
+
+.rp-done {
+    --accent: #16a34a;
+}
+
+.rp-pending {
+    --accent: #d97706;
+}
+
+.rp-unassigned {
+    --accent: #64748b;
+}
+
+/* ---------- Table ---------- */
+.rp-col-progress {
+    width: 32%;
+}
+
+.rp-emp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.rp-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    color: var(--blue);
+    font-weight: 700;
+    background: var(--blue-soft);
+    border-radius: 50%;
+}
+
+.rp-prog {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+}
+
+    .rp-prog .progress {
+        flex: 1;
+        height: 10px;
+        overflow: hidden;
+        background: #e6ebf5;
+        border-radius: 999px;
+    }
+
+    .rp-prog .progress-bar {
+        background: linear-gradient(90deg, #22c55e, #16a34a);
+        border-radius: 999px;
+    }
+
+.rp-pct {
+    min-width: 44px;
+    font-size: .85rem;
+    font-weight: 700;
+    text-align: right;
+}
+
+.rp-footer {
+    margin-top: 24px;
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 992px) {
+    .rp-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .rp-stats {
+        gap: 12px;
+    }
+
+    .rp-stat {
+        padding: 16px 16px 16px 20px;
+    }
+
+    .rp-stat-value {
+        font-size: 1.7rem;
+    }
+
+    .responsive-table .rp-prog {
+        flex: 1;
+        min-width: 0;
+        max-width: 65%;
+    }
+
+    .rp-footer .btn {
+        width: 100%;
+    }
+}
