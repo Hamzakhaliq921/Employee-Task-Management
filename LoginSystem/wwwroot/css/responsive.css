@@ -1,0 +1,185 @@
+﻿html {
+    -webkit-text-size-adjust: 100%;
+}
+
+img, video {
+    max-width: 100%;
+    height: auto;
+}
+
+input, select, textarea {
+    max-width: 100%;
+}
+
+/* ===== Tablet: let the wide task table scroll sideways ===== */
+@media (max-width: 992px) and (min-width: 769px) {
+    main > table.table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+
+    .app-navbar {
+        padding: 10px 0;
+    }
+
+        .app-navbar .navbar-nav .nav-link {
+            margin-left: 0;
+            padding: 12px 8px !important;
+        }
+
+        .app-navbar .navbar-collapse {
+            padding-top: 8px;
+        }
+
+    .nav-logout-form, .nav-logout-form .logout-btn {
+        width: 100%;
+    }
+
+        .nav-logout-form .logout-btn {
+            padding: 12px;
+        }
+
+    .profile-container {
+        margin: 16px auto;
+        padding: 18px;
+        width: 100%;
+    }
+
+    /* tables become cards */
+    table.responsive-table,
+    .responsive-table thead,
+    .responsive-table tbody,
+    .responsive-table tr,
+    .responsive-table td,
+    .responsive-table th {
+        display: block;
+        width: 100%;
+    }
+
+    .responsive-table thead {
+        display: none;
+    }
+
+    .responsive-table {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+
+        .responsive-table tr {
+            margin-bottom: 14px;
+            padding: 8px 14px;
+            background: #fff;
+            border: 1px solid #e5e9f2;
+            border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.06);
+        }
+
+        .responsive-table td {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border: 0 !important;
+            text-align: right;
+            background: transparent !important;
+        }
+
+            .responsive-table td::before {
+                content: attr(data-label);
+                flex-shrink: 0;
+                color: #64748b;
+                font-weight: 600;
+                text-align: left;
+            }
+
+            .responsive-table td[data-label=""]::before {
+                display: none;
+            }
+
+            .responsive-table td[data-label=""] {
+                justify-content: flex-start;
+                flex-wrap: wrap;
+                text-align: left;
+            }
+
+        /* first cell = card header (title, arrow, badges) */
+        .responsive-table tbody tr:not(.st-row):not(.att-day) > td:first-child {
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            padding: 10px 0 12px;
+            font-weight: 600;
+            text-align: left;
+            border-bottom: 1px solid #eef1f7 !important;
+            margin-bottom: 4px;
+        }
+
+            .responsive-table tbody tr:not(.st-row):not(.att-day) > td:first-child::before {
+                display: none;
+            }
+
+        /* subtask expand row stays hidden until the arrow opens it */
+        .responsive-table tr.st-row {
+            display: none;
+            padding: 0;
+            border: 0;
+            box-shadow: none;
+            background: transparent;
+        }
+
+            .responsive-table tr.st-row.st-show {
+                display: block;
+            }
+
+            .responsive-table tr.st-row > td {
+                display: block;
+                padding: 0;
+            }
+
+        /* attendance day heading row */
+        .responsive-table tr.att-day {
+            background: #eff6ff;
+            padding: 6px 14px;
+        }
+
+            .responsive-table tr.att-day th {
+                padding: 6px 0;
+                background: transparent;
+                color: #172554;
+            }
+
+    /* touch targets */
+    .btn, button, input[type=submit] {
+        min-height: 44px;
+    }
+
+    form .btn-primary, form button[type=submit], main > .row form input.btn-primary[type=submit] {
+        width: 100%;
+    }
+
+    /* index: full-width Add Task button */
+    main > p a {
+        display: block;
+        text-align: center;
+    }
+}
+
+@media (max-width: 400px) {
+    body {
+        font-size: 15px;
+    }
+
+    .app-navbar .navbar-brand {
+        font-size: 19px;
+    }
+}
