@@ -1,63 +1,65 @@
 ﻿.tc {
-    max-width: 820px;
-    margin: 28px auto;
-    padding: 0 4px
+    max-width: var(--page-w);
+    margin: 28px 0;
+    padding: 0;
 }
 
 .tc-title {
-    font-size: 1.15rem;
-    margin: 0 0 12px;
-    color: #1f2a44
+    margin: 0 0 14px;
+    color: var(--navy);
+    font-size: 1.2rem;
+    font-weight: 700;
 }
 
 .tc-count {
-    background: #e6ebf5;
+    margin-left: 6px;
+    padding: 1px 10px;
     color: #1f2a44;
-    border-radius: 10px;
-    padding: 1px 9px;
     font-size: .8rem;
-    margin-left: 4px
+    background: #e6ebf5;
+    border-radius: 999px;
 }
 
 .tc-empty {
-    color: #6b7280;
-    font-style: italic
+    color: var(--muted);
+    font-style: italic;
 }
 
 .tc-alert {
-    padding: 10px 14px;
-    border-radius: 8px;
     margin-bottom: 12px;
-    font-size: .92rem
+    padding: 10px 14px;
+    font-size: .92rem;
+    border-radius: 10px;
 }
 
 .tc-alert-error {
-    background: #fdecea;
     color: #a12622;
-    border: 1px solid #f5c2bf
+    background: #fdecea;
+    border: 1px solid #f5c2bf;
 }
 
 .tc-alert-ok {
-    background: #e8f6ec;
     color: #1e6b34;
-    border: 1px solid #b9e2c4
+    background: #e8f6ec;
+    border: 1px solid #b9e2c4;
 }
 
 .tc-list {
-    list-style: none;
-    margin: 0 0 20px;
-    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px
+    gap: 12px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
 }
 
 .tc-item {
+    padding: 14px 18px;
     background: #fff;
-    border: 1px solid #e1e5ee;
+    border: 1px solid var(--line);
     border-left: 4px solid #9aa7c4;
-    border-radius: 8px;
-    padding: 10px 14px
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
 }
 
 .tc-head {
@@ -66,75 +68,79 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 6px;
-    font-size: .9rem
+    font-size: .9rem;
 }
 
 .tc-time {
     margin-left: auto;
-    color: #6b7280;
-    font-size: .8rem
+    color: var(--muted);
+    font-size: .8rem;
 }
 
 .tc-badge, .tc-type {
-    border-radius: 10px;
-    padding: 1px 9px;
+    padding: 1px 10px;
+    color: #fff;
     font-size: .72rem;
     font-weight: 600;
-    color: #fff
+    border-radius: 999px;
 }
 
 .tc-badge-admin {
-    background: #1f3a8a
+    background: #1f3a8a;
 }
 
 .tc-badge-emp {
-    background: #2f855a
+    background: #2f855a;
 }
 
 .tc-body {
     white-space: pre-wrap;
-    word-wrap: break-word;
     overflow-wrap: anywhere;
-    line-height: 1.45
+    line-height: 1.5;
 }
 
 .tc-shot {
     display: block;
-    margin-top: 8px;
-    max-width: 220px;
-    max-height: 160px;
+    max-width: min(260px, 100%);
+    max-height: 180px;
+    margin-top: 10px;
     border: 1px solid #d5dbe8;
-    border-radius: 6px;
-    cursor: zoom-in
+    border-radius: 8px;
+    cursor: zoom-in;
 }
 
 .tc-form {
+    margin-top: 16px;
+    padding: 18px;
     background: #f6f8fc;
-    border: 1px solid #e1e5ee;
-    border-radius: 10px;
-    padding: 14px;
-    margin-top: 14px
+    border: 1px solid var(--line);
+    border-radius: 14px;
 }
 
     .tc-form h4 {
-        margin: 0 0 8px;
-        font-size: 1rem
+        margin: 0 0 10px;
+        font-size: 1rem;
     }
 
 .tc-form-reopen {
     background: #fff5f4;
-    border-color: #f0c9c5
+    border-color: #f0c9c5;
 }
 
 .tc-form textarea {
     width: 100%;
-    box-sizing: border-box;
-    padding: 8px 10px;
-    border: 1px solid #c9d1e3;
-    border-radius: 6px;
+    padding: 10px 12px;
     font: inherit;
-    resize: vertical
+    border: 1px solid #d5dbe7;
+    border-radius: 10px;
+    resize: vertical;
 }
+
+    .tc-form textarea:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, .14);
+        outline: none;
+    }
 
 .tc-row {
     display: flex;
@@ -142,88 +148,110 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-top: 8px
+    margin-top: 10px;
 }
 
 .tc-hint {
     margin: 6px 0 0;
-    color: #6b7280;
-    font-size: .8rem
+    color: var(--muted);
+    font-size: .8rem;
 }
 
 .tc-btn {
-    background: #1f3a8a;
+    padding: 9px 20px;
     color: #fff;
+    font: inherit;
+    font-weight: 600;
+    background: var(--blue);
     border: 0;
-    border-radius: 6px;
-    padding: 8px 16px;
+    border-radius: 10px;
     cursor: pointer;
-    font: inherit
+    transition: .2s;
 }
 
     .tc-btn:hover {
-        filter: brightness(1.1)
+        background: var(--blue-d);
     }
 
 .tc-btn-warn {
-    background: #c0392b
+    background: #c0392b;
 }
+
+    .tc-btn-warn:hover {
+        background: #a5311f;
+    }
 
 .tc-it-issue {
     border-left-color: #e0952b;
-    background: #fffaf1
+    background: #fffaf1;
 }
 
 .tc-it-reopenreason {
     border-left-color: #c0392b;
-    background: #fff5f4
+    background: #fff5f4;
 }
 
 .tc-it-done {
     border-left-color: #2f855a;
-    background: #f3fbf6
+    background: #f3fbf6;
 }
 
 .tc-it-instruction {
     border-left-color: #6b46c1;
-    background: #f8f5ff
+    background: #f8f5ff;
 }
 
 .tc-type-issue {
-    background: #e0952b
+    background: #e0952b;
 }
 
 .tc-type-reply {
-    background: #4a6fa5
+    background: #4a6fa5;
 }
 
 .tc-type-reopenreason {
-    background: #c0392b
+    background: #c0392b;
 }
 
 .tc-type-done {
-    background: #2f855a
+    background: #2f855a;
 }
 
 .tc-type-update {
-    background: #0e7490
+    background: #0e7490;
 }
 
 .tc-type-instruction {
-    background: #6b46c1
+    background: #6b46c1;
 }
 
 .tc-label {
     display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
     font-size: .8rem;
-    color: #6b7280;
-    margin-bottom: 4px
 }
 
 .tc-select {
-    padding: 6px 10px;
-    border: 1px solid #c9d1e3;
-    border-radius: 6px;
+    margin-bottom: 10px;
+    padding: 8px 12px;
     font: inherit;
-    margin-bottom: 8px
+    border: 1px solid #d5dbe7;
+    border-radius: 10px;
+}
+
+@media (max-width: 576px) {
+    .tc-time {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .tc-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tc-btn {
+        width: 100%;
+    }
 }
