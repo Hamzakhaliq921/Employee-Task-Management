@@ -1,45 +1,69 @@
-﻿document.addEventListener('DOMContentLoaded', function () {
-    var input = document.getElementById('Password');
-    var box = document.getElementById('pwRules');
-    if (!input || !box) return;
+﻿(function () {
+    var rules = [
+        { t: 'At least 8 characters', ok: function (v) { return v.length >= 8; } },
+        { t: 'At least 4 letters', ok: function (v) { return (v.match(/[A-Za-z]/g) || []).length >= 4; } },
+        { t: 'At least one uppercase letter (A\u2013Z)', ok: function (v) { return /[A-Z]/.test(v); } },
+        { t: 'At least one lowercase letter (a\u2013z)', ok: function (v) { return /[a-z]/.test(v); } },
+        { t: 'At least one number (0\u20139)', ok: function (v) { return /[0-9]/.test(v); } },
+        { t: 'At least one special character', ok: function (v) { return /[^A-Za-z0-9\s]/.test(v); } }
+    ];
+    var names = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+    var check = '<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.4l2.3 2.3 4.7-5"/></svg>';
 
-    // Change numbers here to change the rules (keep them in sync with PasswordPolicy.cs)
-    var rules = {
-        length: function (p) { return p.length >= 8; },
-        letters: function (p) { return (p.match(/[A-Za-z]/g) || []).length >= 4; },
-        upper: function (p) { return /[A-Z]/.test(p); },
-        lower: function (p) { return /[a-z]/.test(p); },
-        digit: function (p) { return /[0-9]/.test(p); },
-        special: function (p) { return /[^A-Za-z0-9\s]/.test(p); }
-    };
+    function init(f) {
+        var input = f.querySelector('.pw-wrap input');
+        var toggle = f.querySelector('.pw-toggle');
+        var list = f.querySelector('.pw-list');
+        var bars = f.querySelectorAll('.pw-bar');
+        var label = f.querySelector('.pw-level');
+        if (!input || !list) return;
 
-    function update() {
-        var value = input.value;
-        var allOk = true;
-
-        box.querySelectorAll('li[data-rule]').forEach(function (li) {
-            var ok = rules[li.dataset.rule](value);
-            li.classList.toggle('ok', ok);
-            li.querySelector('.pw-icon').textContent = ok ? '✔️' : '❌';
-            if (!ok) allOk = false;
+        var items = rules.map(function (r) {
+            var li = document.createElement('li');
+            li.innerHTML = '<span class="ic" aria-hidden="true">' + check + '</span><span class="tx"></span><span class="sr"></span>';
+            li.querySelector('.tx').textContent = r.t;
+            list.appendChild(li);
+            return li;
         });
 
-        return allOk;
-    }
+        function update() {
+            var v = input.value, count = 0;
+            rules.forEach(function (r, i) {
+                var ok = r.ok(v);
+                if (ok) count++;
+                items[i].classList.toggle('ok', ok);
+                items[i].querySelector('.sr').textContent = ok ? ' (met)' : ' (not met yet)';
+            });
+            var level = !v ? 0 : count <= 2 ? 1 : count <= 4 ? 2 : count === 5 ? 3 : 4;
+            f.setAttribute('data-level', level);
+            bars.forEach(function (b, i) { b.classList.toggle('on', i < level); });
+            label.textContent = level ? names[level] + ' \u00b7 ' + count + ' of 6 rules met' : 'Enter a password';
+        }
 
-    input.addEventListener('focus', function () { box.classList.add('show'); });
-    input.addEventListener('blur', function () { box.classList.remove('show'); });
-    input.addEventListener('input', update);
-    update();
-   
-    // Optional: stop the form from submitting until all rules are met
-    if (input.hasAttribute('data-pw-enforce') && input.form) {
-        input.form.addEventListener('submit', function (e) {
-            if (!update()) {
-                e.preventDefault();
-                box.classList.add('show');
+        input.addEventListener('input', update);
+
+        if (toggle) {
+            toggle.addEventListener('click', function () {
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                toggle.classList.toggle('shown', show);
+                toggle.setAttribute('aria-pressed', show);
+                toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
                 input.focus();
-            }
+            });
+        }
+
+        f.addEventListener('focusin', function () { f.classList.add('open'); });
+        f.addEventListener('focusout', function (e) {
+            if (!f.contains(e.relatedTarget)) f.classList.remove('open');
         });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') f.classList.remove('open'); });
+        document.addEventListener('pointerdown', function (e) { if (!f.contains(e.target)) f.classList.remove('open'); });
+
+        update();
     }
-});
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-pw]').forEach(init);
+    });
+})();
