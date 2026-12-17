@@ -1,36 +1,39 @@
-﻿
-/* Center login box on the screen */
-body {
-    min-height: 100vh;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+﻿body {
+    background: linear-gradient(135deg, #0b1b3f 0%, #1e3a8a 55%, #2563eb 100%);
 }
 
-/* Login box styling */
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+}
+
 .login-box {
     width: 100%;
-    max-width: 380px;
+    max-width: 420px;
     margin: 0 auto;
-    padding: 30px;
+    padding: 38px 36px;
     background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
 }
 
     .login-box h2 {
+        margin-bottom: 24px;
+        color: var(--navy);
+        font-weight: 700;
         text-align: center;
-        margin-bottom: 20px;
     }
 
     .login-box .btn {
         width: 100%;
         margin-top: 10px;
+        padding: 12px;
     }
 
 .login-link {
-    text-align: center;
-    margin-top: 15px;
+    margin-top: 18px;
     font-size: 14px;
+    text-align: center;
 }
