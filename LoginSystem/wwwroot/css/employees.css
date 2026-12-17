@@ -1,0 +1,166 @@
+﻿/* STEP 6: NEW file. Save as wwwroot/css/employees.css
+   Uses your theme colours from site.css when they exist, with safe fallbacks. */
+.emp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+    .emp-head h1 {
+        margin: 0;
+    }
+
+.emp-sub {
+    margin: 4px 0 0;
+    color: #64748b;
+}
+
+.emp-card {
+    background: #fff;
+    border: 1px solid var(--line,#e2e8f0);
+    border-radius: var(--radius,14px);
+    box-shadow: var(--shadow,0 6px 24px rgba(15,42,74,.08));
+    padding: 22px;
+}
+
+.emp-card-table {
+    padding: 8px 12px;
+    overflow-x: auto;
+}
+
+.emp-sec {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy,#0f2a4a);
+    margin: 22px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line,#e2e8f0);
+}
+
+    .emp-sec:first-of-type {
+        margin-top: 0;
+    }
+
+.emp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 14px 18px;
+}
+
+.emp-full {
+    grid-column: 1 / -1;
+}
+
+.emp-field label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #334155;
+}
+
+.emp-field input:not([type=file]), .emp-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font: inherit;
+    background: #fff;
+}
+
+    .emp-field input:focus, .emp-field textarea:focus {
+        outline: none;
+        border-color: var(--blue,#2563eb);
+        box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+    }
+
+.emp-err {
+    display: block;
+    color: #dc2626;
+    font-size: .8rem;
+    margin-top: 4px;
+}
+
+.emp-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.emp-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, var(--navy,#0f2a4a), var(--blue,#2563eb));
+}
+
+    .emp-btn:hover {
+        color: #fff;
+        opacity: .92;
+    }
+
+.emp-btn-light {
+    background: #fff;
+    color: var(--navy,#0f2a4a);
+    border: 1px solid var(--line,#cbd5e1);
+}
+
+    .emp-btn-light:hover {
+        color: var(--navy,#0f2a4a);
+        background: #f8fafc;
+    }
+
+.emp-person {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.emp-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy,#0f2a4a), var(--blue,#2563eb));
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    overflow: hidden;
+    flex: none;
+}
+
+    .emp-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+@media (max-width: 640px) {
+    .emp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .emp-card {
+        padding: 16px;
+    }
+
+    .emp-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .emp-head .emp-btn {
+        width: auto;
+    }
+}
