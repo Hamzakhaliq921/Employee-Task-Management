@@ -1,20 +1,21 @@
 ﻿.deadline {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 6px 10px;
     align-items: center;
 }
 
 .dl-badge {
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: .8rem;
-    font-weight: 600;
+    padding: 3px 12px;
     color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    border-radius: 999px;
 }
 
 .dl-upcoming {
-    background: #0d6efd;
+    background: var(--blue);
 }
 
 .dl-due-today {
@@ -22,7 +23,7 @@
 }
 
 .dl-overdue {
-    background: #dc2626;
+    background: var(--danger);
 }
 
 .dl-completed {
@@ -35,18 +36,19 @@
 
 .dl-soon {
     color: #b45309;
-    font-weight: 600;
     font-size: .85rem;
+    font-weight: 600;
 }
 
 .dl-card {
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(23,37,84,.1);
-    padding: 20px;
     margin-top: 24px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
     .dl-card h4 {
-        color: #172554;
+        color: var(--navy-2);
     }
