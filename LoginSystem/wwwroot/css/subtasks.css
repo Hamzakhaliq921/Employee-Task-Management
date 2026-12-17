@@ -1,0 +1,226 @@
+﻿/* ---------- Panel card ---------- */
+.st-card {
+    margin-top: 24px;
+    padding: 20px 22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+main > .st-card {
+    max-width: var(--page-w);
+}
+
+.st-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+    .st-head h3 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+.st-count {
+    color: #5b6b86;
+    font-size: .85rem;
+}
+
+/* ---------- Progress bar ---------- */
+.st-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.st-bar {
+    flex: 1;
+    min-width: 90px;
+    height: 10px;
+    background: #e6ebf5;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.st-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 99px;
+    transition: width .3s;
+}
+
+    .st-fill.st-full {
+        background: #1f9d55;
+    }
+
+.st-mini small {
+    color: #5b6b86;
+}
+
+/* ---------- Subtask list ---------- */
+.st-list {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+
+    .st-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #eef1f7;
+    }
+
+.st-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+    .st-toggle input[type=checkbox] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--blue);
+        cursor: pointer;
+    }
+
+    .st-toggle label {
+        margin: 0;
+        cursor: pointer;
+    }
+
+.st-done .st-toggle label,
+.st-done .st-toggle span {
+    color: #8a94a6;
+    text-decoration: line-through;
+}
+
+.st-del {
+    border: 0;
+    background: transparent;
+    color: #c0392b;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* ---------- Add form ---------- */
+.st-add {
+    display: flex;
+    gap: 8px;
+}
+
+    .st-add input {
+        flex: 1;
+        padding: 10px 12px;
+        border: 1px solid #d5dbe7;
+        border-radius: 10px;
+    }
+
+        .st-add input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, .14);
+            outline: none;
+        }
+
+    .st-add button {
+        padding: 10px 20px;
+        color: #fff;
+        font-weight: 600;
+        background: var(--blue);
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .st-add button:hover {
+            background: var(--blue-d);
+        }
+
+/* ---------- Messages ---------- */
+.st-alert {
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    font-size: .9rem;
+    border-radius: 10px;
+}
+
+.st-ok {
+    color: #17653a;
+    background: #e6f6ec;
+}
+
+.st-err {
+    color: #a12a1f;
+    background: #fdecea;
+}
+
+.st-empty, .st-muted {
+    color: #8a94a6;
+}
+
+/* ---------- Expand / collapse in the task list ---------- */
+.st-arrow {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+    vertical-align: middle;
+    color: var(--blue);
+    font-size: 1rem;
+    line-height: 1;
+    background: #fff;
+    border: 1px solid #d5dbe7;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+    .st-arrow:hover {
+        background: var(--blue-soft);
+    }
+
+    .st-arrow.st-open {
+        transform: rotate(180deg);
+        background: var(--blue-soft);
+    }
+
+.st-title {
+    vertical-align: middle;
+}
+
+.st-row {
+    display: none;
+}
+
+    .st-row.st-show {
+        display: table-row;
+    }
+
+    .st-row > td {
+        padding: 12px 16px;
+        background: #f7f9fd !important;
+    }
+
+    .st-row .st-card {
+        margin-top: 0;
+        box-shadow: none;
+    }
+
+@media (max-width: 576px) {
+    .st-add {
+        flex-direction: column;
+    }
+
+        .st-add button {
+            width: 100%;
+        }
+}
