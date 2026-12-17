@@ -1,198 +1,465 @@
-﻿
-/* Todo Index Page */
-body {
-    min-height: 100vh;
-    margin: 0;
-    padding: 40px 25px;
-    background: #f4f7fb;
-    font-family: Arial, sans-serif;
-    color: #333;
+﻿/* =========================================================
+   TASK LIST PAGE
+   ========================================================= */
+
+/* a little more room for the 8-column table on big screens */
+.container:has(> main > table.table) {
+    max-width: 1500px;
 }
 
-
-/* Main heading */
-h1 {
-    text-align: center;
-    color: #0d6efd;
-    font-size: 34px;
-    font-weight: 700;
-    margin-bottom: 25px;
+/* ---------- Header: title left, "+ Add Task" right ---------- */
+main:has(> table.table) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 16px;
 }
 
-/* Main content width */
-body > p,
-body > table,
-body > form {
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Create New link */
-body > p {
-    text-align: right;
-    margin-bottom: 15px;
-}
-
-    body > p a {
-        display: inline-block;
-        padding: 11px 22px;
-        background: #0d6efd;
-        color: #fff;
-        text-decoration: none;
-        border-radius: 8px;
-        font-weight: 600;
-        transition: 0.3s ease;
+    main:has(> table.table) > * {
+        grid-column: 1 / -1;
     }
 
-        body > p a:hover {
-            background: #0b5ed7;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.2);
-        }
-
-/* Table container */
-.table {
-    width: 100%;
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    border-collapse: separate;
-    border-spacing: 0;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
-}
-
-    /* Table heading */
-    .table thead {
-        background: #0d6efd;
-        color: #fff;
+    main:has(> table.table) > h1 {
+        grid-column: 1;
+        grid-row: 1;
+        margin-bottom: 18px;
     }
 
-        .table thead th {
-            padding: 16px 12px;
-            font-size: 14px;
-            font-weight: 600;
-            border: none;
-            white-space: nowrap;
-        }
-
-    /* Table rows */
-    .table tbody td {
-        padding: 15px 12px;
-        vertical-align: middle;
-        border-bottom: 1px solid #e9edf3;
-        font-size: 14px;
+    main:has(> table.table) > p {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0 0 18px;
     }
 
-    /* Row hover effect */
-    .table tbody tr:hover {
-        background: #f1f6ff;
-    }
-
-    /* Last row */
-    .table tbody tr:last-child td {
-        border-bottom: none;
-    }
-
-    /* Action links */
-    .table tbody td a {
-        text-decoration: none;
-        font-weight: 600;
-        margin: 0 4px;
-        transition: 0.2s ease;
-    }
-
-        .table tbody td a:nth-of-type(1) {
-            color: #0d6efd;
-        }
-
-        .table tbody td a:nth-of-type(2) {
-            color: #198754;
-        }
-
-        .table tbody td a:nth-of-type(3) {
-            color: #dc3545;
-        }
-
-        .table tbody td a:hover {
-            text-decoration: underline;
-        }
-
-/* Logout button */
-.btn-outline-secondary {
-    display: block;
-    margin: 25px auto;
-    padding: 9px 25px;
-    border: 1px solid #0d6efd;
-    color: #0d6efd;
-    border-radius: 8px;
+main > p a {
+    display: inline-block;
+    padding: 11px 24px;
+    color: #fff !important;
     font-weight: 600;
-    transition: 0.3s ease;
+    text-decoration: none !important;
+    background: var(--blue);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 12px rgba(37,99,235,.25);
+    transition: .2s ease;
 }
 
-    .btn-outline-secondary:hover {
-        background: #0d6efd;
-        color: #fff;
+    main > p a:hover {
+        background: var(--blue-d);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(37,99,235,.3);
     }
 
-/* Responsive table */
-@media (max-width: 768px) {
-    body {
-        padding: 25px 12px;
+/* ---------- Table: one line per cell, no ugly wrapping ---------- */
+main > table.table thead th,
+main > table.table tbody tr:not(.st-row) > td {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+main > table.table tbody tr:hover:not(.st-row) > td {
+    background: #f8faff;
+}
+
+/* subtask panel row keeps normal wrapping */
+main > table.table .st-row > td {
+    white-space: normal;
+}
+
+@media (min-width: 769px) {
+    main > table.table thead th,
+    main > table.table tbody tr:not(.st-row) > td {
+        padding: 14px 12px;
     }
 
-    .table {
-        display: block;
-        overflow-x: auto;
+        main > table.table thead th:first-child,
+        main > table.table tbody tr:not(.st-row) > td:first-child {
+            padding-left: 20px;
+        }
+
+        main > table.table thead th:last-child,
+        main > table.table tbody tr:not(.st-row) > td:last-child {
+            padding-right: 20px;
+        }
+}
+
+/* ---------- Task cell: arrow pinned left, title wraps beside it ---------- */
+td.task-cell {
+    width: 26%;
+    min-width: 230px;
+    white-space: normal !important;
+}
+
+.task-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+    .task-wrap .st-arrow {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+.task-main {
+    min-width: 0;
+}
+
+.st-title {
+    color: var(--navy);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.task-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 5px;
+}
+
+/* ---------- Notes: single line with ellipsis ---------- */
+td.notes-cell {
+    width: 18%;
+    max-width: 0;
+    overflow: hidden;
+}
+
+.notes-text {
+    display: block;
+    overflow: hidden;
+    color: var(--muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- Status badges ---------- */
+.table .badge {
+    padding: .45em .85em;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    border-radius: 999px;
+}
+
+    .table .badge.bg-success {
+        color: #15803d;
+        background: #dcfce7 !important;
+    }
+
+    .table .badge.bg-secondary {
+        color: #475569;
+        background: #eef1f6 !important;
+    }
+
+/* ---------- Created: date + "by admin" ---------- */
+.cell-main {
+    font-weight: 600;
+}
+
+.cell-sub {
+    margin-top: 1px;
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+/* ---------- Assigned chip ---------- */
+.as-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 500;
+}
+
+.as-ini {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    color: var(--blue);
+    font-size: .75rem;
+    font-weight: 700;
+    background: var(--blue-soft);
+    border-radius: 50%;
+}
+
+/* ---------- Deadline: date, badge, hint stacked neatly ---------- */
+.table .deadline {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+    .table .deadline > * {
         white-space: nowrap;
     }
 
-    h1 {
-        font-size: 28px;
-    }
-}
-/* Create New Button */
-main p {
-    max-width: 1200px;
-    margin: 0 auto 20px auto;
-    text-align: right;
+/* ---------- Progress ---------- */
+td.progress-cell {
+    min-width: 130px;
 }
 
-    main p a {
-        display: inline-block;
-        padding: 12px 25px;
-        background-color: #0d6efd;
-        color: #ffffff !important;
-        text-decoration: none !important;
-        border-radius: 8px;
-        font-size: 15px;
+/* ---------- Row actions: one tidy line of pill buttons ---------- */
+.row-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+}
+
+    .row-actions form {
+        margin: 0;
+    }
+
+    .row-actions a,
+    .row-actions .btn-sm,
+    .act-wait {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 14px;
+        font-size: .8rem;
         font-weight: 600;
-        border: 2px solid #0d6efd;
-        transition: all 0.3s ease;
+        line-height: 1.4;
+        white-space: nowrap;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        text-decoration: none !important;
+        transition: .2s ease;
     }
 
-        main p a:hover {
-            background-color: #084298;
-            border-color: #084298;
-            color: #ffffff !important;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
-        }
+.act-view {
+    color: var(--blue);
+    background: var(--blue-soft);
+    border-color: #cfdcfb !important;
+}
 
-.badge-issue {
-    background: #e0952b;
+    .act-view:hover {
+        color: #fff;
+        background: var(--blue);
+        border-color: var(--blue) !important;
+    }
+
+.act-edit {
+    color: #15803d;
+    background: #ecfdf3;
+    border-color: #bbf0d0 !important;
+}
+
+    .act-edit:hover {
+        color: #fff;
+        background: #16a34a;
+        border-color: #16a34a !important;
+    }
+
+.act-del {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-color: #fbcaca !important;
+}
+
+    .act-del:hover {
+        color: #fff;
+        background: var(--danger);
+        border-color: var(--danger) !important;
+    }
+
+.row-actions .btn-success {
     color: #fff;
-    border-radius: 10px;
-    padding: 2px 8px;
-    font-size: .75rem;
+    background: #16a34a;
+    border-color: #16a34a;
+    box-shadow: none;
+}
+
+    .row-actions .btn-success:hover {
+        background: #15803d;
+        transform: none;
+    }
+
+.act-wait {
+    color: var(--muted);
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    cursor: default;
+}
+
+/* ---------- Issue / message badges ---------- */
+.badge-issue {
+    padding: 2px 9px;
+    color: #fff;
+    font-size: .72rem;
     font-weight: 600;
-    margin-right: 6px;
+    background: #e0952b;
+    border-radius: 999px;
 }
 
 .badge-comments {
-    background: #e6ebf5;
+    padding: 2px 9px;
     color: #1f2a44;
-    border-radius: 10px;
-    padding: 2px 8px;
+    font-size: .72rem;
+    background: #e6ebf5;
+    border-radius: 999px;
+}
+
+/* ---------- Medium screens: table scrolls sideways instead of squashing ---------- */
+@media (max-width: 1180px) and (min-width: 769px) {
+    main > table.table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    td.notes-cell {
+        width: auto;
+        max-width: 200px;
+    }
+}
+
+/* ---------- Phones: cards (labels come from site.js) ---------- */
+@media (max-width: 768px) {
+    main:has(> table.table) {
+        display: block;
+    }
+
+    main > p {
+        margin-bottom: 16px;
+    }
+
+    main > table.table tbody tr:not(.st-row) > td {
+        white-space: normal;
+        padding: 8px 0;
+    }
+
+    td.task-cell, td.notes-cell {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .notes-text {
+        white-space: normal;
+        text-align: right;
+    }
+
+    .table .deadline {
+        align-items: flex-end;
+    }
+
+    .cell-stack {
+        text-align: right;
+    }
+
+    .row-actions {
+        flex-wrap: wrap;
+    }
+}
+.as-ini {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    overflow: hidden;
+    color: var(--blue);
     font-size: .75rem;
+    font-weight: 700;
+    background: var(--blue-soft);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #d5dbe7;
+}
+
+    .as-ini img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+/* =========================================================
+   DEADLINE BANNER: hidden until the button is clicked
+   ========================================================= */
+.dl-banner {
+    display: none;
+}
+
+    .dl-banner.open {
+        display: block;
+    }
+
+/* "+ Add Task" and the Deadlines button sit side by side */
+main:has(> table.table) > p {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.dl-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    color: var(--navy-2);
+    font-size: .92rem;
+    font-weight: 600;
+    background: #fff;
+    border: 1px solid #c7d4f0;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+    .dl-toggle[hidden], .dl-count[hidden] {
+        display: none;
+    }
+
+    .dl-toggle:hover {
+        background: var(--blue-soft);
+        border-color: var(--blue);
+        transform: translateY(-1px);
+    }
+
+.dl-ico {
+    color: #d97706;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* red count badge */
+.dl-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f87171, #dc2626);
+    border-radius: 999px;
+    box-shadow: 0 3px 8px rgba(220, 38, 38, .35);
+}
+
+/* while the banner is open: navy like the banner */
+.dl-toggle.is-open {
+    color: #fff;
+    background: linear-gradient(135deg, #0b1b3f, #1e3a8a);
+    border-color: transparent;
+}
+
+    .dl-toggle.is-open .dl-ico {
+        color: #fbbf24;
+    }
+
+@media (max-width: 768px) {
+    main:has(> table.table) > p {
+        gap: 8px;
+    }
+
+        main:has(> table.table) > p .dl-toggle,
+        main:has(> table.table) > p a {
+            flex: 1;
+            justify-content: center;
+        }
 }
