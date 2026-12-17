@@ -1,17 +1,17 @@
-﻿/* Same colours as _Layout: navy #172554, blue #0d6efd, red #dc2626 */
-.att-page {
-    max-width: 850px;
-    margin: 40px auto;
-    padding: 30px;
+﻿.att-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 32px;
     background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
     .att-page h2 {
-        color: #0d6efd;
-        font-weight: 600;
         margin-bottom: 20px;
+        color: var(--navy);
+        font-weight: 700;
     }
 
 .att-status, .att-filter {
@@ -24,10 +24,10 @@
 
 .att-status {
     justify-content: space-between;
-    padding: 16px 20px;
-    background: #172554;
+    padding: 18px 22px;
     color: #fff;
-    border-radius: 12px;
+    background: linear-gradient(135deg, #0b1b3f, #1e3a8a);
+    border-radius: 14px;
 }
 
     .att-status form {
@@ -38,33 +38,33 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-weight: 500;
     margin: 0;
+    font-weight: 500;
 }
 
 .att-filter input, .att-filter select {
-    padding: 8px 10px;
-    border: 1px solid #ced4da;
-    border-radius: 7px;
+    padding: 9px 12px;
+    border: 1px solid #d5dbe7;
+    border-radius: 10px;
 }
 
 .att-btn {
-    background: #0d6efd;
+    padding: 9px 20px;
     color: #fff;
+    font-weight: 600;
+    background: var(--blue);
     border: 0;
-    border-radius: 8px;
-    padding: 8px 18px;
-    font-weight: 500;
+    border-radius: 10px;
     cursor: pointer;
-    transition: .3s;
+    transition: .2s;
 }
 
     .att-btn:hover {
-        background: #0b5ed7;
+        background: var(--blue-d);
     }
 
 .att-out {
-    background: #dc2626;
+    background: var(--danger);
 }
 
     .att-out:hover {
@@ -73,23 +73,23 @@
 
 .att-ok, .att-error {
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 .att-ok {
-    background: #d1e7dd;
     color: #0f5132;
+    background: #d1e7dd;
     animation: att-fade .6s 4s forwards;
 }
 
 .att-error {
-    background: #f8d7da;
     color: #842029;
+    background: #f8d7da;
 }
 
 .att-scroll {
     overflow-x: auto;
-    border-radius: 8px;
+    border-radius: 12px;
 }
 
 .att-table {
@@ -98,29 +98,46 @@
 }
 
     .att-table th, .att-table td {
-        padding: 11px 12px;
+        padding: 12px 14px;
         text-align: left;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--line);
     }
 
     .att-table thead th {
-        background: #172554;
         color: #fff;
+        font-size: .8rem;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        background: var(--navy-2);
     }
 
 .att-day th {
+    color: var(--navy-2);
     background: #eff6ff;
-    color: #172554;
 }
 
 .att-table tbody tr:not(.att-day):hover {
     background: #f8fafc;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .att-page {
-        margin: 16px auto;
-        padding: 16px;
+        padding: 18px 16px;
+    }
+
+    .att-status {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .att-filter label, .att-filter input, .att-filter select, .att-filter .att-btn {
+        width: 100%;
+    }
+
+    .att-filter label {
+        flex-direction: column;
+        align-items: stretch;
     }
 }
 
